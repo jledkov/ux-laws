@@ -1,0 +1,272 @@
+[
+  {
+    "slug": "fitts",
+    "name": { "en": "Fitts's Law", "ru": "Закон Фиттса" },
+    "summary": {
+      "en": "Time to reach a target depends on its distance and size.",
+      "ru": "Время до цели зависит от расстояния до неё и её размера."
+    },
+    "details": {
+      "en": "The time to hit a target grows with distance and shrinks as the target gets bigger. On a phone, the thumb zone at the bottom of the screen is the cheap place to tap. A primary action that is small and parked in a far corner makes people miss, slow down, and feel clumsy.",
+      "ru": "Время попадания в цель растёт с расстоянием и падает, когда цель становится больше. На телефоне дешёвая зона — низ экрана, под большим пальцем. Главное действие, которое мелкое и уехало в дальний угол, заставляет промахиваться, тормозить и чувствовать себя неуклюже."
+    },
+    "phrases": [
+      {
+        "tone": "soft",
+        "en": "Could we make this button bigger and move it closer to the thumb zone? By Fitts's law it'll be faster to hit.",
+        "ru": "Давайте увеличим кнопку и подвинем ближе к зоне большого пальца - по закону Фиттса в неё будет быстрее попасть."
+      },
+      {
+        "tone": "firm",
+        "en": "The primary action is small and far from the cursor path. That's a Fitts's law problem.",
+        "ru": "Главное действие маленькое и далеко от пути курсора. Это прямое нарушение закона Фиттса."
+      }
+    ],
+    "demo": "fitts",
+    "related": ["von-restorff", "jakob"],
+    "source": "https://lawsofux.com/fittss-law/"
+  },
+  {
+    "slug": "hick",
+    "name": { "en": "Hick's Law", "ru": "Закон Хика" },
+    "summary": {
+      "en": "Decision time grows with the number and complexity of choices.",
+      "ru": "Время решения растёт с количеством и сложностью вариантов."
+    },
+    "details": {
+      "en": "Every extra option adds decision time, and the cost is worse when the options are unrelated. A flat list of twelve choices asks for more effort than four clear groups. Hide the rare paths and the common choice gets faster.",
+      "ru": "Каждый лишний вариант увеличивает время решения, и плата выше, когда варианты ничем не связаны. Плоский список из двенадцати пунктов требует больше усилий, чем четыре понятные группы. Спрячьте редкие пути — и частый выбор станет быстрее."
+    },
+    "phrases": [
+      {
+        "tone": "soft",
+        "en": "We show twelve options at once. Per Hick's law, grouping them or hiding the rare ones will speed up the choice.",
+        "ru": "Сейчас двенадцать вариантов сразу. По закону Хика, если сгруппировать или спрятать редкие, выбор станет быстрее."
+      },
+      {
+        "tone": "firm",
+        "en": "Fourteen options and no grouping. That's a Hick's law problem.",
+        "ru": "Четырнадцать вариантов и ни одной группы. Это прямое нарушение закона Хика."
+      }
+    ],
+    "demo": "hick",
+    "related": ["miller", "tesler"],
+    "source": "https://lawsofux.com/hicks-law/"
+  },
+  {
+    "slug": "miller",
+    "name": { "en": "Miller's Law", "ru": "Закон Миллера" },
+    "summary": {
+      "en": "People hold roughly 7 (plus or minus 2) items in working memory.",
+      "ru": "В рабочей памяти держится около 7 ± 2 элементов."
+    },
+    "details": {
+      "en": "Working memory holds only a handful of items at once, classically about seven, plus or minus two. A long unbroken code is several items pretending to be one, so people lose their place. Chunks of three or four digits turn a string into something a person can read back and check.",
+      "ru": "В рабочей памяти одновременно держится лишь горсть элементов, классически около семи плюс-минус два. Длинный код без разрывов — это несколько элементов, притворяющихся одним, поэтому человек теряет место. Группы по три-четыре цифры превращают строку в то, что можно проговорить и проверить."
+    },
+    "phrases": [
+      {
+        "tone": "soft",
+        "en": "Let's chunk this card number into groups of four. Miller's law: chunks are easier to remember and check.",
+        "ru": "Разобьём номер карты на группы по четыре. Закон Миллера: кусками проще запоминать и проверять."
+      },
+      {
+        "tone": "firm",
+        "en": "Sixteen digits in one line. Miller's law: people can't hold that, so they'll mistype it.",
+        "ru": "Шестнадцать цифр одной строкой. Закон Миллера: столько не удерживают, поэтому будут ошибки ввода."
+      }
+    ],
+    "demo": "miller",
+    "related": ["hick", "tesler"],
+    "source": "https://lawsofux.com/millers-law/"
+  },
+  {
+    "slug": "jakob",
+    "name": { "en": "Jakob's Law", "ru": "Закон Якоба" },
+    "summary": {
+      "en": "Users spend most of their time on other sites and expect yours to work the same way.",
+      "ru": "Пользователи большую часть времени проводят на других сайтах и ждут, что ваш работает так же."
+    },
+    "details": {
+      "en": "People spend almost all of their time in other products, so they arrive with habits already formed. A cart on the left or a custom icon for a standard action spends their attention on relearning, not on the task. Meet the convention unless breaking it is the point of the product.",
+      "ru": "Почти всё время люди проводят в чужих продуктах и приходят уже с привычками. Корзина слева или своя иконка на стандартное действие тратит их внимание на переучивание, а не на задачу. Соблюдайте привычное, если ломать его — не суть продукта."
+    },
+    "phrases": [
+      {
+        "tone": "soft",
+        "en": "Putting the cart on the left breaks Jakob's law. People expect it top right.",
+        "ru": "Корзина слева ломает закон Якоба: её привыкли искать справа вверху."
+      },
+      {
+        "tone": "firm",
+        "en": "The cart is on the left. Jakob's law: people look for it at the top right.",
+        "ru": "Корзина слева. Закон Якоба: её ищут справа вверху."
+      }
+    ],
+    "demo": "jakob",
+    "related": ["fitts", "von-restorff"],
+    "source": "https://lawsofux.com/jakobs-law/"
+  },
+  {
+    "slug": "doherty",
+    "name": { "en": "Doherty Threshold", "ru": "Порог Доэрти" },
+    "summary": {
+      "en": "Productivity soars when the system responds in under ~400 ms.",
+      "ru": "Продуктивность растёт, когда система отвечает быстрее ~400 мс."
+    },
+    "details": {
+      "en": "When a system answers in under about 400 milliseconds, people stay in flow and keep acting. Past that pause, they wonder if the tap registered. If the server is slow, the interface still has to answer at once: an optimistic state, a skeleton, anything but silence.",
+      "ru": "Когда система отвечает быстрее примерно 400 миллисекунд, человек остаётся в потоке и продолжает действовать. Дольше — и он уже не уверен, что нажатие засчиталось. Если сервер медленный, интерфейс всё равно должен ответить сразу: оптимистичное состояние, скелетон, что угодно, только не тишина."
+    },
+    "phrases": [
+      {
+        "tone": "soft",
+        "en": "If the real response takes longer, let's add an instant optimistic state. We want to stay under the Doherty threshold.",
+        "ru": "Если ответ дольше, дадим мгновенную реакцию интерфейса - нужно уложиться в порог Доэрти."
+      },
+      {
+        "tone": "firm",
+        "en": "A second and a half of silence after the click. That's past the Doherty threshold.",
+        "ru": "Полторы секунды тишины после клика. Это уже за порогом Доэрти."
+      }
+    ],
+    "demo": "doherty",
+    "related": ["peak-end", "aesthetic"],
+    "source": "https://lawsofux.com/doherty-threshold/"
+  },
+  {
+    "slug": "tesler",
+    "name": { "en": "Tesler's Law", "ru": "Закон Теслера" },
+    "summary": {
+      "en": "Every system has complexity that can't be removed, only moved.",
+      "ru": "У каждой системы есть сложность, которую нельзя убрать, только перенести."
+    },
+    "details": {
+      "en": "Every process has an irreducible amount of complexity. You can move it between the product and the person, but you cannot delete it. A shorter form that forces the user to remember their region, city and street has not become simpler. It has handed the hard part to the wrong side.",
+      "ru": "В любом процессе есть сложность, которую нельзя уничтожить. Её можно переложить с продукта на человека или обратно, но не вычеркнуть. Короткая форма, где пользователь сам вспоминает регион, город и улицу, не стала проще. Она отдала трудную часть не той стороне."
+    },
+    "phrases": [
+      {
+        "tone": "soft",
+        "en": "Someone has to handle this complexity. By Tesler's law, better us in the product than the user in the form.",
+        "ru": "Эту сложность кто-то должен взять на себя. По закону Теслера, лучше мы в продукте, чем пользователь в форме."
+      },
+      {
+        "tone": "firm",
+        "en": "Cutting the field doesn't remove the complexity. Tesler's law: it just lands on the user.",
+        "ru": "Убрать поле — не убрать сложность. Закон Теслера: она просто падает на пользователя."
+      }
+    ],
+    "demo": "tesler",
+    "related": ["hick", "miller"],
+    "source": "https://lawsofux.com/teslers-law/"
+  },
+  {
+    "slug": "peak-end",
+    "name": { "en": "Peak-End Rule", "ru": "Правило пика и конца" },
+    "summary": {
+      "en": "People judge an experience by its peak and its end.",
+      "ru": "Опыт оценивают по самому яркому моменту и по финалу."
+    },
+    "details": {
+      "en": "People do not average an experience. They remember the most intense moment and the ending, then let the rest fade. A flat \"Done\" after a careful flow throws away the ending you paid for. An error in the last step of payment becomes the whole memory of the product.",
+      "ru": "Люди не усредняют опыт. Они запоминают самый острый момент и финал, а остальное стирается. Сухое «Готово» после аккуратного сценария выбрасывает финал, за который вы уже заплатили. Ошибка на последнем шаге оплаты становится воспоминанием обо всём продукте."
+    },
+    "phrases": [
+      {
+        "tone": "soft",
+        "en": "The success screen is our 'end'. Peak-end rule says it shapes how the whole flow is remembered.",
+        "ru": "Экран успеха - это наш \"конец\". По правилу пика и конца именно он определяет, каким запомнится весь сценарий."
+      },
+      {
+        "tone": "firm",
+        "en": "A bare \"Done\" throws away the ending. Peak-end rule: this is the part people remember.",
+        "ru": "Голое «Готово» выбрасывает финал. Правило пика и конца: запомнят именно его."
+      }
+    ],
+    "demo": "peak-end",
+    "related": ["aesthetic", "doherty"],
+    "source": "https://lawsofux.com/peak-end-rule/"
+  },
+  {
+    "slug": "aesthetic",
+    "name": { "en": "Aesthetic-Usability Effect", "ru": "Эффект эстетики-юзабилити" },
+    "summary": {
+      "en": "Users perceive attractive design as more usable.",
+      "ru": "Красивый интерфейс воспринимается как более удобный."
+    },
+    "details": {
+      "en": "People judge a beautiful interface as easier to use, and they are more patient with small flaws when the surface looks finished. Polish is not a coat of paint on top of usability. It changes the verdict. A raw MVP is read as a raw product, even when the flow is sound.",
+      "ru": "Красивый интерфейс люди считают более удобным и легче прощают ему мелкие шероховатости, когда поверхность выглядит законченной. Полировка — не слой краски поверх удобства. Она меняет вердикт. Сырой MVP читается как сырой продукт, даже если сценарий собран верно."
+    },
+    "phrases": [
+      {
+        "tone": "soft",
+        "en": "Polish here isn't decoration. The aesthetic-usability effect makes people more forgiving of small issues.",
+        "ru": "Полировка тут не украшательство: из-за эффекта эстетики-юзабилити люди прощают мелкие шероховатости."
+      },
+      {
+        "tone": "firm",
+        "en": "Shipping the raw screen and calling polish decoration ignores the aesthetic-usability effect.",
+        "ru": "Отдавать сырой экран и называть полировку украшательством — игнорировать эффект эстетики-юзабилити."
+      }
+    ],
+    "demo": "aesthetic",
+    "related": ["peak-end", "von-restorff"],
+    "source": "https://lawsofux.com/aesthetic-usability-effect/"
+  },
+  {
+    "slug": "von-restorff",
+    "name": { "en": "Von Restorff Effect", "ru": "Эффект фон Ресторфф" },
+    "summary": {
+      "en": "The item that differs from the rest is most likely to be remembered.",
+      "ru": "Запоминается то, что отличается от остального."
+    },
+    "details": {
+      "en": "Among similar items, the one that looks different is the one people remember and choose. Three identical buttons give equal weight to save, delete and publish, so the primary action never lands. Make one thing contrast, and quiet the rest. The same goes for a warning buried in body text.",
+      "ru": "Среди похожих элементов запоминается и выбирается тот, который выглядит иначе. Три одинаковые кнопки дают равный вес сохранению, удалению и публикации, поэтому главное действие не считывается. Сделайте контраст одной вещи и приглушите остальные. То же с предупреждением, утонувшим в обычном тексте."
+    },
+    "phrases": [
+      {
+        "tone": "soft",
+        "en": "Three buttons look identical. Von Restorff: make the main one stand out, or nothing will.",
+        "ru": "Три кнопки выглядят одинаково. Эффект фон Ресторфф: выделите главную, иначе не выделится ничего."
+      },
+      {
+        "tone": "firm",
+        "en": "Three identical buttons. Von Restorff: if nothing differs, nothing is chosen.",
+        "ru": "Три одинаковые кнопки. Эффект фон Ресторфф: если ничто не отличается, не выберут ничего."
+      }
+    ],
+    "demo": "von-restorff",
+    "related": ["fitts", "aesthetic"],
+    "source": "https://lawsofux.com/von-restorff-effect/"
+  },
+  {
+    "slug": "goal-gradient",
+    "name": { "en": "Goal-Gradient Effect", "ru": "Эффект градиента цели" },
+    "summary": {
+      "en": "Motivation rises as people get closer to a goal.",
+      "ru": "Мотивация растёт по мере приближения к цели."
+    },
+    "details": {
+      "en": "Effort increases as the finish gets closer. A progress bar that starts empty asks for faith. A bar that is already a little filled, or a loyalty count that does not start at zero, makes the remaining distance feel smaller and worth pushing through.",
+      "ru": "Усилия растут, когда финиш становится ближе. Пустой прогресс просит поверить на слово. Бар, который уже немного заполнен, или счёт лояльности не с нуля, делает оставшийся путь короче и стоящим того, чтобы дожать."
+    },
+    "phrases": [
+      {
+        "tone": "soft",
+        "en": "Let's show a progress bar that starts partly filled. Goal-gradient effect: people push harder near the finish.",
+        "ru": "Покажем прогресс-бар, который уже немного заполнен. Эффект градиента цели: ближе к финишу люди стараются сильнее."
+      },
+      {
+        "tone": "firm",
+        "en": "An empty bar starting at zero wastes the goal-gradient effect. Give a head start.",
+        "ru": "Пустой бар с нуля сливает эффект градиента цели. Дайте фору."
+      }
+    ],
+    "demo": "goal-gradient",
+    "related": ["peak-end", "doherty"],
+    "source": "https://lawsofux.com/goal-gradient-effect/"
+  }
+]

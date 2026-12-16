@@ -1,0 +1,220 @@
+[
+  {
+    "id": "q-fitts-size",
+    "prompt": {
+      "en": "A 28px “Buy” button sits in the top-right corner. Thumbs keep missing it.",
+      "ru": "Кнопка «Купить» высотой 28 пикселей стоит в правом верхнем углу. Большой палец постоянно промахивается."
+    },
+    "demo": "fitts",
+    "options": ["fitts", "hick", "jakob", "von-restorff"],
+    "answer": "fitts",
+    "explain": {
+      "en": "Time to hit a target depends on its size and how far it is from the thumb.",
+      "ru": "Время попадания зависит от размера цели и от того, как далеко она от пальца."
+    }
+  },
+  {
+    "id": "q-hick-menu",
+    "prompt": {
+      "en": "The settings screen is one list of 14 unrelated toggles.",
+      "ru": "Экран настроек — один список из 14 несвязанных переключателей."
+    },
+    "demo": "hick",
+    "options": ["hick", "miller", "tesler", "goal-gradient"],
+    "answer": "hick",
+    "explain": {
+      "en": "Decision time grows with the number and complexity of choices.",
+      "ru": "Время решения растёт с количеством и сложностью вариантов."
+    }
+  },
+  {
+    "id": "q-miller-card",
+    "prompt": {
+      "en": "A gift code is shown as 16 digits in a single line, and people mistype it.",
+      "ru": "Подарочный код показан как 16 цифр в одну строку, и его путают при вводе."
+    },
+    "demo": "miller",
+    "options": ["miller", "fitts", "doherty", "aesthetic"],
+    "answer": "miller",
+    "explain": {
+      "en": "Working memory holds a few chunks, not a long unbroken string.",
+      "ru": "Рабочая память держит несколько кусков, а не длинную строку без разрывов."
+    }
+  },
+  {
+    "id": "q-jakob-cart",
+    "prompt": {
+      "en": "In this shop the cart icon is on the left, and the logo is on the right.",
+      "ru": "В этом магазине иконка корзины слева, а логотип справа."
+    },
+    "demo": "jakob",
+    "options": ["jakob", "von-restorff", "fitts", "peak-end"],
+    "answer": "jakob",
+    "explain": {
+      "en": "People expect a cart where other shops put it: top right.",
+      "ru": "Корзину ждут там, где она стоит в других магазинах: справа вверху."
+    }
+  },
+  {
+    "id": "q-doherty-wait",
+    "prompt": {
+      "en": "After “Pay” the screen does nothing for a second and a half.",
+      "ru": "После «Оплатить» экран полторы секунды никак не реагирует."
+    },
+    "demo": "doherty",
+    "options": ["doherty", "peak-end", "tesler", "hick"],
+    "answer": "doherty",
+    "explain": {
+      "en": "Past ~400 ms of silence, people stop trusting that the tap landed.",
+      "ru": "После ~400 мс тишины люди уже не верят, что нажатие засчиталось."
+    }
+  },
+  {
+    "id": "q-tesler-address",
+    "prompt": {
+      "en": "Checkout asks for country, region, city and street even though the postal code already determines them.",
+      "ru": "На оплате спрашивают страну, регион, город и улицу, хотя индекс уже всё это определяет."
+    },
+    "demo": "tesler",
+    "options": ["tesler", "miller", "goal-gradient", "jakob"],
+    "answer": "tesler",
+    "explain": {
+      "en": "That complexity can't be deleted. The product should carry it, not the form.",
+      "ru": "Эту сложность нельзя стереть. Её должен нести продукт, а не форма."
+    }
+  },
+  {
+    "id": "q-peak-done",
+    "prompt": {
+      "en": "The flow is careful, then the last screen is the word “Done” and nothing else.",
+      "ru": "Сценарий собран аккуратно, а последний экран — слово «Готово» и больше ничего."
+    },
+    "demo": "peak-end",
+    "options": ["peak-end", "aesthetic", "doherty", "von-restorff"],
+    "answer": "peak-end",
+    "explain": {
+      "en": "People judge the experience by its peak and its ending.",
+      "ru": "Опыт оценивают по пику и по финалу."
+    }
+  },
+  {
+    "id": "q-aesthetic-mvp",
+    "prompt": {
+      "en": "A stakeholder says the rough MVP is “just decoration” and wants to ship the wireframe.",
+      "ru": "Заказчик говорит, что сырой MVP — «просто украшательство», и хочет отдать вайрфрейм."
+    },
+    "demo": "aesthetic",
+    "options": ["aesthetic", "tesler", "hick", "fitts"],
+    "answer": "aesthetic",
+    "explain": {
+      "en": "People read a raw surface as a harder, less trustworthy product.",
+      "ru": "Сырую поверхность читают как более трудный и менее надёжный продукт."
+    }
+  },
+  {
+    "id": "q-restorff-buttons",
+    "prompt": {
+      "en": "Save, Delete and Publish are three buttons of the same size, weight and colour.",
+      "ru": "Сохранить, Удалить и Опубликовать — три кнопки одного размера, веса и цвета."
+    },
+    "demo": "von-restorff",
+    "options": ["von-restorff", "fitts", "jakob", "hick"],
+    "answer": "von-restorff",
+    "explain": {
+      "en": "If nothing differs, nothing is remembered. The primary action has to stand out.",
+      "ru": "Если ничто не отличается, ничто не запомнится. Главное действие должно выделяться."
+    }
+  },
+  {
+    "id": "q-gradient-zero",
+    "prompt": {
+      "en": "A loyalty card opens at 0 of 10, with an empty bar.",
+      "ru": "Карта лояльности открывается с 0 из 10 и пустым баром."
+    },
+    "demo": "goal-gradient",
+    "options": ["goal-gradient", "peak-end", "miller", "doherty"],
+    "answer": "goal-gradient",
+    "explain": {
+      "en": "Motivation rises near the goal. A head start makes the finish feel closer.",
+      "ru": "Мотивация растёт ближе к цели. Фора делает финиш ближе."
+    }
+  },
+  {
+    "id": "q-miller-onboarding",
+    "prompt": {
+      "en": "One onboarding step tries to teach nine separate tips before the first action.",
+      "ru": "Один шаг онбординга пытается объяснить девять разных вещей до первого действия."
+    },
+    "options": ["miller", "hick", "aesthetic", "jakob"],
+    "answer": "miller",
+    "explain": {
+      "en": "Nine new facts at once will not fit in working memory.",
+      "ru": "Девять новых фактов сразу в рабочую память не помещаются."
+    }
+  },
+  {
+    "id": "q-jakob-icon",
+    "prompt": {
+      "en": "Search is a custom sparkle icon. People tap the magnifying glass that isn't there.",
+      "ru": "Поиск — это своя иконка-звёздочка. Люди нажимают на лупу, которой нет."
+    },
+    "options": ["jakob", "von-restorff", "fitts", "tesler"],
+    "answer": "jakob",
+    "explain": {
+      "en": "A familiar action needs the familiar symbol. People learned it elsewhere.",
+      "ru": "Привычному действию нужен привычный знак. Его выучили в других продуктах."
+    }
+  },
+  {
+    "id": "q-restorff-warning",
+    "prompt": {
+      "en": "“This will delete the workspace” is the same size and colour as the paragraph around it.",
+      "ru": "«Это удалит рабочее пространство» — того же размера и цвета, что абзац вокруг."
+    },
+    "options": ["von-restorff", "aesthetic", "peak-end", "hick"],
+    "answer": "von-restorff",
+    "explain": {
+      "en": "A warning only works if it looks different from the text around it.",
+      "ru": "Предупреждение работает, только если выглядит иначе, чем текст вокруг."
+    }
+  },
+  {
+    "id": "q-tesler-simplify",
+    "prompt": {
+      "en": "The team wants to drop the timezone control to make settings “simpler”. Users still have to get the time right.",
+      "ru": "Команда хочет убрать выбор часового пояса, чтобы настройки были «проще». Время всё равно нужно угадать."
+    },
+    "options": ["tesler", "hick", "goal-gradient", "doherty"],
+    "answer": "tesler",
+    "explain": {
+      "en": "Removing the control doesn't remove the complexity. It moves it onto the user.",
+      "ru": "Убрать контрол — не убрать сложность. Она переезжает на пользователя."
+    }
+  },
+  {
+    "id": "q-hick-pricing",
+    "prompt": {
+      "en": "Nine pricing plans are shown side by side, with no recommended one.",
+      "ru": "Девять тарифов стоят рядом, и ни один не отмечен как основной."
+    },
+    "options": ["hick", "aesthetic", "fitts", "miller"],
+    "answer": "hick",
+    "explain": {
+      "en": "More plans, more decision time. Group them or mark one path.",
+      "ru": "Больше тарифов — дольше выбор. Сгруппируйте или отметьте один путь."
+    }
+  },
+  {
+    "id": "q-peak-error",
+    "prompt": {
+      "en": "The card is charged, and only then the page says the address was invalid.",
+      "ru": "Деньги уже списались, и только потом страница говорит, что адрес неверный."
+    },
+    "options": ["peak-end", "doherty", "tesler", "jakob"],
+    "answer": "peak-end",
+    "explain": {
+      "en": "An error at the end becomes the memory of the whole flow.",
+      "ru": "Ошибка в конце становится воспоминанием обо всём сценарии."
+    }
+  }
+]

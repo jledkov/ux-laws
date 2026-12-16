@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f4f3ee" />
+    <meta name="theme-color" content="#10151c" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script>
+      (function () {
+        var theme = null;
+        var lang = null;
+        try {
+          theme = localStorage.getItem('ux-laws:theme');
+          lang = localStorage.getItem('ux-laws:lang');
+        } catch (e) {}
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#10151c' : '#f4f3ee');
+        }
+        var path = location.pathname;
+        var inUrl = path === '/ru' || path.indexOf('/ru/') === 0 ? 'ru' : path === '/en' || path.indexOf('/en/') === 0 ? 'en' : null;
+        if (!inUrl && (path === '/' || path === '')) {
+          if (lang !== 'en' && lang !== 'ru') {
+            lang = (navigator.language || '').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'en';
+            try { localStorage.setItem('ux-laws:lang', lang); } catch (e) {}
+          }
+          location.replace('/' + lang + location.search + location.hash);
+          return;
+        }
+        document.documentElement.lang = inUrl || (lang === 'ru' || lang === 'en' ? lang : 'en');
+      })();
+    </script>
+    <!--SEO-->
+    <title>UX Laws</title>
+    <meta name="description" content="Win design reviews with UX laws. A bilingual EN/RU cheat sheet: ten laws, phrases you can paste, and a two-minute quiz." />
+    <link rel="canonical" href="https://ux-laws.ledkov.design/en" />
+    <link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en" />
+    <link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru" />
+    <link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="UX Laws" />
+    <meta property="og:title" content="Win design reviews with UX laws" />
+    <meta property="og:description" content="Ten laws, a phrase for the review, and a two-minute quiz. English and Russian." />
+    <meta property="og:url" content="https://ux-laws.ledkov.design/en" />
+    <meta property="og:image" content="https://ux-laws.ledkov.design/og/home.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="UX Laws" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ru_RU" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Win design reviews with UX laws" />
+    <meta name="twitter:description" content="Ten laws, a phrase for the review, and a two-minute quiz. English and Russian." />
+    <meta name="twitter:image" content="https://ux-laws.ledkov.design/og/home.png" />
+    <!--/SEO-->
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <noscript>
+      <p class="noscript">UX Laws runs in the browser and needs JavaScript.</p>
+    </noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
