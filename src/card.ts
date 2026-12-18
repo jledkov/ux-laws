@@ -3,19 +3,15 @@ import type { Lang } from './types';
 
 const PAPER = '#f4f3ee';
 const INK = '#16150f';
-const MUTED = '#5c5a52';
+const MUTED = '#6e6c62';
 const ACCENT = '#e12d1b';
+const FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif';
 
 export async function renderResultCard(opts: {
   score: number;
   title: string;
   lang: Lang;
 }): Promise<Blob> {
-  await document.fonts.load('700 28px Inter');
-  await document.fonts.load('800 200px Inter');
-  await document.fonts.load('700 64px Inter');
-  await document.fonts.load('600 28px Inter');
-  await document.fonts.load('400 32px Inter');
   await document.fonts.ready;
 
   const canvas = document.createElement('canvas');
@@ -30,33 +26,33 @@ export async function renderResultCard(opts: {
   ctx.fillRect(0, 0, 28, 630);
 
   ctx.fillStyle = ACCENT;
-  ctx.font = '700 28px Inter';
+  ctx.font = `700 28px ${FONT}`;
   ctx.fillText('UX LAWS', 80, 108);
 
   ctx.fillStyle = INK;
   const scoreText = `${opts.score}/8`;
   let scoreSize = 200;
-  ctx.font = `800 ${scoreSize}px Inter`;
+  ctx.font = `800 ${scoreSize}px ${FONT}`;
   while (scoreSize > 96 && ctx.measureText(scoreText).width > 1000) {
     scoreSize -= 4;
-    ctx.font = `800 ${scoreSize}px Inter`;
+    ctx.font = `800 ${scoreSize}px ${FONT}`;
   }
   ctx.fillText(scoreText, 76, 340);
 
   let titleSize = 72;
-  ctx.font = `700 ${titleSize}px Inter`;
+  ctx.font = `700 ${titleSize}px ${FONT}`;
   while (titleSize > 36 && ctx.measureText(opts.title).width > 1000) {
     titleSize -= 2;
-    ctx.font = `700 ${titleSize}px Inter`;
+    ctx.font = `700 ${titleSize}px ${FONT}`;
   }
   ctx.fillText(opts.title, 80, 450);
 
   ctx.fillStyle = MUTED;
-  ctx.font = '400 32px Inter';
+  ctx.font = `400 32px ${FONT}`;
   ctx.fillText(tx('heroTitle', opts.lang), 80, 520);
 
   ctx.fillStyle = INK;
-  ctx.font = '600 28px Inter';
+  ctx.font = `600 28px ${FONT}`;
   ctx.fillText(location.host, 80, 578);
 
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));

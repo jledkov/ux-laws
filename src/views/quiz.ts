@@ -64,35 +64,36 @@ function viewQuestion(main: HTMLElement, lang: Lang, state: Run): void {
   const total = state.asked.length;
 
   const kicker = document.createElement('p');
-  kicker.className = 'kicker';
+  kicker.className = 'ds-t-label ds-accent-text';
   kicker.textContent = `${tx('question', lang)} ${state.index + 1} ${tx('scoreOf', lang)} ${total}`;
 
   const h1 = document.createElement('h1');
   h1.tabIndex = -1;
-  h1.className = 'prompt';
+  h1.className = 'ds-t-question ds-trim-end ux-mt-1';
   h1.textContent = current.question.prompt[lang];
 
   main.append(kicker, h1);
 
   if (current.question.demo) {
     const host = document.createElement('div');
-    host.className = 'demo demo--still';
+    host.className = 'ux-demo';
     mountDemo(current.question.demo, host, lang, false);
     main.append(host);
   }
 
   const group = document.createElement('div');
-  group.className = 'options';
+  group.className = 'ds-group ux-mt-4';
   group.setAttribute('role', 'group');
   group.setAttribute('aria-label', tx('quizTitle', lang));
 
-  const feedback = document.createElement('p');
-  feedback.className = 'feedback';
+  const feedback = document.createElement('div');
+  feedback.className = 'ds-verdict';
   feedback.setAttribute('aria-live', 'polite');
+  feedback.hidden = current.picked === null;
 
   const next = document.createElement('button');
   next.type = 'button';
-  next.className = 'text-btn next';
+  next.className = 'ds-action ds-arrow ux-mt-3';
   next.hidden = current.picked === null;
   next.textContent = state.index === total - 1 ? tx('seeResult', lang) : tx('next', lang);
   next.addEventListener('click', () => {
@@ -105,28 +106,20 @@ function viewQuestion(main: HTMLElement, lang: Lang, state: Run): void {
     const law = lawBySlug(slug);
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'option';
-    const name = document.createElement('span');
-    name.textContent = law?.name[lang] ?? slug;
-    const tag = document.createElement('span');
-    tag.className = 'option__tag';
-    button.append(name, tag);
-    if (current.picked) decorate(button, slug, current, lang);
+    button.className = 'ds-option';
+    button.textContent = law?.name[lang] ?? slug;
+    if (current.picked) decorate(button, slug, current);
     else {
       button.addEventListener('click', () => {
         if (current.picked) return;
         current.picked = slug;
-        group.querySelectorAll<HTMLButtonElement>('.option').forEach((node) => {
-          const pickedSlug = current.options[Array.from(group.children).indexOf(node)];
+        group.querySelectorAll<HTMLButtonElement>('.ds-option').forEach((node, index) => {
+          const pickedSlug = current.options[index];
           if (!pickedSlug) return;
-          decorate(node, pickedSlug, current, lang);
+          decorate(node, pickedSlug, current);
           node.disabled = true;
         });
-        const right = slug === current.question.answer;
-        const answerName = lawBySlug(current.question.answer)?.name[lang] ?? '';
-        feedback.textContent = right
-          ? `${tx('correct', lang)}. ${current.question.explain[lang]}`
-          : `${tx('notThis', lang)}. ${answerName}. ${current.question.explain[lang]}`;
+        showFeedback(feedback, current, lang);
         next.hidden = false;
         next.focus();
       });
@@ -134,18 +127,12 @@ function viewQuestion(main: HTMLElement, lang: Lang, state: Run): void {
     group.append(button);
   });
 
-  if (current.picked) {
-    const right = current.picked === current.question.answer;
-    const answerName = lawBySlug(current.question.answer)?.name[lang] ?? '';
-    feedback.textContent = right
-      ? `${tx('correct', lang)}. ${current.question.explain[lang]}`
-      : `${tx('notThis', lang)}. ${answerName}. ${current.question.explain[lang]}`;
-  }
+  if (current.picked) showFeedback(feedback, current, lang);
 
   const best = getBest();
   if (best !== null && state.index === 0 && current.picked === null) {
     const note = document.createElement('p');
-    note.className = 'best';
+    note.className = 'ds-muted ux-mt-2';
     note.textContent = `${tx('best', lang)} ${best}/8`;
     main.append(note);
   }
@@ -153,18 +140,31 @@ function viewQuestion(main: HTMLElement, lang: Lang, state: Run): void {
   main.append(group, feedback, next);
 }
 
-function decorate(button: HTMLButtonElement, slug: string, current: Asked, lang: Lang): void {
+function decorate(button: HTMLButtonElement, slug: string, current: Asked): void {
   button.disabled = true;
-  const tag = button.querySelector('.option__tag');
   if (slug === current.question.answer) {
-    button.classList.add('is-right');
-    if (tag) tag.textContent = tx('correct', lang);
+    button.classList.add('is-correct');
     return;
   }
-  if (slug === current.picked) {
-    button.classList.add('is-wrong');
-    if (tag) tag.textContent = tx('notThis', lang);
+  if (slug === current.picked) button.classList.add('is-wrong');
+}
+
+function showFeedback(node: HTMLElement, current: Asked, lang: Lang): void {
+  node.hidden = false;
+  node.replaceChildren();
+  const right = current.picked === current.question.answer;
+  node.className = right ? 'ds-verdict is-ok' : 'ds-verdict';
+  const title = document.createElement('p');
+  title.className = 'ds-verdict__title';
+  title.textContent = right ? tx('correct', lang) : tx('notThis', lang);
+  const text = document.createElement('p');
+  text.className = 'ds-verdict__text';
+  if (right) text.textContent = current.question.explain[lang];
+  else {
+    const answerName = lawBySlug(current.question.answer)?.name[lang] ?? '';
+    text.textContent = `${answerName}. ${current.question.explain[lang]}`;
   }
+  node.append(title, text);
 }
 
 function viewResult(main: HTMLElement, lang: Lang, state: Run): void {
@@ -174,53 +174,57 @@ function viewResult(main: HTMLElement, lang: Lang, state: Run): void {
   const title = rankTitle(score, lang);
   const missed = missedLaws(state);
 
-  const kicker = document.createElement('p');
-  kicker.className = 'kicker';
-  kicker.textContent = tx('result', lang);
-  const h1 = document.createElement('h1');
-  h1.tabIndex = -1;
-  h1.className = 'score';
-  h1.textContent = `${score}/${total}`;
+  const result = document.createElement('section');
+  result.className = 'ds-result ux-result-bleed';
+  const label = document.createElement('p');
+  label.className = 'ds-poster__label';
+  label.textContent = tx('result', lang);
+  const number = document.createElement('h1');
+  number.className = 'ds-result__number ds-trim-end';
+  number.tabIndex = -1;
+  number.textContent = `${score}/${total}`;
   const rank = document.createElement('p');
-  rank.className = 'rank';
+  rank.className = 'ds-result__title';
   rank.textContent = title;
   const best = document.createElement('p');
-  best.className = 'best';
+  best.className = 'ds-result__note';
   best.textContent = state.recorded.isNew
     ? `${tx('newBest', lang)} · ${state.recorded.best}/8`
     : `${tx('best', lang)} ${state.recorded.best}/8`;
-
-  main.append(kicker, h1, rank, best);
+  result.append(label, number, rank, best);
+  main.append(result);
 
   const review = document.createElement('section');
+  review.className = 'ds-group';
   const h2 = document.createElement('h2');
+  h2.className = 'ds-section-title';
   h2.textContent = tx('missed', lang);
   review.append(h2);
   if (!missed.length) {
     const clean = document.createElement('p');
+    clean.className = 'ds-muted';
     clean.textContent = tx('clean', lang);
     review.append(clean);
   } else {
-    const list = document.createElement('ul');
-    list.className = 'related';
     missed.forEach((slug) => {
       const law = lawBySlug(slug);
       if (!law) return;
-      const li = document.createElement('li');
       const link = document.createElement('a');
+      link.className = 'ds-unit';
       link.href = pathFor(lang, { name: 'law', slug });
-      link.textContent = law.name[lang];
-      li.append(link);
-      list.append(li);
+      const name = document.createElement('div');
+      name.className = 'ds-unit__title ds-arrow';
+      name.textContent = law.name[lang];
+      link.append(name);
+      review.append(link);
     });
-    review.append(list);
   }
   main.append(review);
 
   const figure = document.createElement('figure');
-  figure.className = 'card-preview';
+  figure.className = 'ux-result-card';
   const status = document.createElement('p');
-  status.className = 'demo-hint';
+  status.className = 'ux-demo-hint';
   status.textContent = tx('drawing', lang);
   const image = document.createElement('img');
   image.width = 1200;
@@ -231,21 +235,21 @@ function viewResult(main: HTMLElement, lang: Lang, state: Run): void {
   main.append(figure);
 
   const actions = document.createElement('div');
-  actions.className = 'result-actions';
+  actions.className = 'ux-actions';
   const download = document.createElement('button');
   download.type = 'button';
-  download.className = 'text-btn';
+  download.className = 'ds-action ds-arrow';
   download.textContent = tx('download', lang);
   download.disabled = true;
   const share = document.createElement('a');
-  share.className = 'text-btn';
+  share.className = 'ds-textbutton';
   share.target = '_blank';
   share.rel = 'noopener noreferrer';
   share.href = xIntent(lang, score, title);
   share.textContent = tx('shareX', lang);
   const again = document.createElement('button');
   again.type = 'button';
-  again.className = 'text-btn';
+  again.className = 'ds-textbutton';
   again.textContent = tx('again', lang);
   again.addEventListener('click', () => {
     run = null;

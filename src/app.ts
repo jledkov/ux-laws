@@ -19,6 +19,7 @@ export function boot(): void {
     location.replace(pathFor(lang, parsed.route.name === 'notfound' ? { name: 'home' } : parsed.route) + location.hash);
     return;
   }
+  document.documentElement.setAttribute('data-accent', 'red');
   render(false);
   window.addEventListener('popstate', () => render(true));
   document.addEventListener('ux-laws:render', () => render(true));
@@ -43,13 +44,13 @@ function render(focus: boolean): void {
   app.replaceChildren();
 
   const skip = document.createElement('a');
-  skip.className = 'skip';
+  skip.className = 'ux-skip';
   skip.href = '#content';
   skip.textContent = tx('skip', lang);
 
   const shell = document.createElement('div');
-  shell.className = 'shell';
-  shell.append(header(lang, parsed.route));
+  shell.className = 'ds-app';
+  shell.append(header(lang, parsed.route), tools(lang, parsed.route));
 
   const main = document.createElement('main');
   main.id = 'content';
@@ -81,34 +82,30 @@ function pageTitle(lang: Lang, route: Route): string {
 }
 
 function header(lang: Lang, route: Route): HTMLElement {
-  const bar = document.createElement('header');
-  bar.className = 'top';
-
-  const brand = document.createElement('a');
-  brand.className = 'brand';
-  brand.href = pathFor(lang, { name: 'home' });
-  brand.setAttribute('aria-label', tx('home', lang));
-  brand.textContent = SITE_NAME;
-
   const nav = document.createElement('nav');
-  nav.className = 'nav';
+  nav.className = 'ds-pivot';
+  nav.setAttribute('aria-label', SITE_NAME);
   nav.append(
+    navLink(lang, { name: 'home' }, SITE_NAME, route),
     navLink(lang, { name: 'situations' }, tx('navSituations', lang), route),
     navLink(lang, { name: 'quiz' }, tx('navQuiz', lang), route),
   );
+  return nav;
+}
 
-  const tools = document.createElement('div');
-  tools.className = 'tools';
+function tools(lang: Lang, route: Route): HTMLElement {
+  const row = document.createElement('div');
+  row.className = 'ux-tools';
 
   const langs = document.createElement('div');
-  langs.className = 'switch';
+  langs.className = 'ds-toggle';
   langs.setAttribute('role', 'group');
   langs.setAttribute('aria-label', tx('lang', lang));
   langs.append(langLink('en', lang, route), langLink('ru', lang, route));
 
   const theme = document.createElement('button');
   theme.type = 'button';
-  theme.className = 'theme';
+  theme.className = 'ds-textbutton';
   theme.dataset.themeToggle = 'true';
   syncThemeButton(theme, lang);
   theme.addEventListener('click', () => {
@@ -117,19 +114,21 @@ function header(lang: Lang, route: Route): HTMLElement {
     setStoredTheme(next);
     syncThemeButton(theme, activeLang);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', next === 'dark' ? '#10151c' : '#f4f3ee');
+    if (meta) meta.setAttribute('content', next === 'dark' ? '#121210' : '#f4f3ee');
   });
 
-  tools.append(langs, theme);
-  bar.append(brand, nav, tools);
-  return bar;
+  row.append(langs, theme);
+  return row;
 }
 
 function navLink(lang: Lang, route: Route, label: string, current: Route): HTMLAnchorElement {
   const link = document.createElement('a');
   link.href = pathFor(lang, route);
   link.textContent = label;
-  if (current.name === route.name) link.setAttribute('aria-current', 'page');
+  const on =
+    route.name === current.name
+    || (route.name === 'home' && current.name === 'law');
+  if (on) link.setAttribute('aria-current', 'true');
   return link;
 }
 
@@ -139,8 +138,9 @@ function langLink(target: Lang, lang: Lang, route: Route): HTMLAnchorElement {
   link.lang = target;
   link.hreflang = target;
   link.dataset.switchLang = target;
+  link.setAttribute('role', 'radio');
+  link.setAttribute('aria-checked', target === lang ? 'true' : 'false');
   link.textContent = target.toUpperCase();
-  if (target === lang) link.setAttribute('aria-current', 'true');
   return link;
 }
 
@@ -159,14 +159,16 @@ function syncThemeButton(button: HTMLButtonElement, lang: Lang): void {
 
 function footer(lang: Lang): HTMLElement {
   const node = document.createElement('footer');
-  node.className = 'foot';
+  node.className = 'ux-foot';
   const companion = document.createElement('p');
   const designSpeak = document.createElement('a');
+  designSpeak.className = 'ds-link';
   designSpeak.href = 'https://design-speak.ledkov.design/';
   designSpeak.textContent = 'Design Speak';
   companion.append(`${tx('footerCompanion', lang)} `, designSpeak);
   const credit = document.createElement('p');
   const author = document.createElement('a');
+  author.className = 'ds-link';
   author.href = 'https://ledkov.design';
   author.textContent = 'Ivan Ledkov';
   credit.append(`${tx('madeBy', lang)} `, author, `. ${tx('footerPrivacy', lang)}`);
@@ -176,13 +178,14 @@ function footer(lang: Lang): HTMLElement {
 
 function viewNotFound(main: HTMLElement, lang: Lang): void {
   const h1 = document.createElement('h1');
+  h1.className = 'ds-t-heading-l ds-trim-end';
   h1.tabIndex = -1;
   h1.textContent = tx('notFoundTitle', lang);
   const p = document.createElement('p');
-  p.className = 'lede';
+  p.className = 'ds-lead ds-lead--wide';
   p.textContent = tx('notFoundBody', lang);
   const link = document.createElement('a');
-  link.className = 'text-btn';
+  link.className = 'ds-action ds-arrow';
   link.href = pathFor(lang, { name: 'home' });
   link.textContent = tx('back', lang);
   main.append(h1, p, link);

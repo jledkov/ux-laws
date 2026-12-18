@@ -56,7 +56,7 @@ function card({ kicker, title, lines, foot }) {
     `<text x="80" y="${210 + index * 78}" font-family="Inter" font-weight="700" font-size="68" fill="#16150f">${xml(line)}</text>`,
   ).join('');
   const bodySvg = body.map((line, index) =>
-    `<text x="80" y="${470 + index * 40}" font-family="Inter" font-weight="400" font-size="30" fill="#5c5a52">${xml(line)}</text>`,
+    `<text x="80" y="${470 + index * 40}" font-family="Inter" font-weight="400" font-size="30" fill="#6e6c62">${xml(line)}</text>`,
   ).join('');
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">

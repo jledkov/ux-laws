@@ -1,5 +1,5 @@
-import './fonts.css';
-import './style.css';
+import '../leds.css';
+import './app.css';
 import { boot } from './app';
 
 boot();

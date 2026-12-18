@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-accent="red">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f4f3ee" />
-    <meta name="theme-color" content="#10151c" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#121210" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script>
@@ -16,10 +16,11 @@
           theme = localStorage.getItem('ux-laws:theme');
           lang = localStorage.getItem('ux-laws:lang');
         } catch (e) {}
+        document.documentElement.setAttribute('data-accent', 'red');
         if (theme === 'light' || theme === 'dark') {
           document.documentElement.setAttribute('data-theme', theme);
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', theme === 'dark' ? '#10151c' : '#f4f3ee');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#121210' : '#f4f3ee');
         }
         var path = location.pathname;
         var inUrl = path === '/ru' || path.indexOf('/ru/') === 0 ? 'ru' : path === '/en' || path.indexOf('/en/') === 0 ? 'en' : null;
@@ -60,7 +61,7 @@
   </head>
   <body>
     <div id="app"></div>
-    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="toast" class="ds-toast" role="status" aria-live="polite"></div>
     <noscript>
       <p class="noscript">UX Laws runs in the browser and needs JavaScript.</p>
     </noscript>

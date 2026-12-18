@@ -24,7 +24,7 @@ export function mountDemo(id: string, host: HTMLElement, lang: Lang, interactive
   if (!draw) return;
 
   const stage = document.createElement('div');
-  stage.className = 'stage';
+  stage.className = 'ux-stage';
   host.append(stage);
 
   let mode: Mode = 'before';
@@ -54,11 +54,11 @@ export function mountDemo(id: string, host: HTMLElement, lang: Lang, interactive
   if (!interactive) return;
 
   const hint = document.createElement('p');
-  hint.className = 'demo-hint';
+  hint.className = 'ux-demo-hint';
   hint.textContent = demoHint[id]?.[lang] ?? '';
 
   const group = document.createElement('div');
-  group.className = 'seg';
+  group.className = 'ds-toggle ux-demo-toggle';
   group.setAttribute('role', 'radiogroup');
   group.setAttribute('aria-label', tx('demoLabel', lang));
 
@@ -115,15 +115,13 @@ function el<K extends keyof HTMLElementTagNameMap>(
 }
 
 function drawFitts(stage: HTMLElement, mode: Mode, lang: Lang) {
-  const phone = el('div', 'phone');
+  const phone = el('div', 'ux-phone');
   if (mode === 'before') {
-    const button = el('div', 'fitts-target fitts-target--far', 'OK');
-    phone.append(button);
+    phone.append(el('div', 'ux-fitts-far', 'OK'));
   } else {
-    const button = el('div', 'fitts-target fitts-target--near', lang === 'ru' ? 'Дальше' : 'Continue');
-    phone.append(button);
+    phone.append(el('div', 'ux-fitts-near', lang === 'ru' ? 'Дальше' : 'Continue'));
   }
-  phone.append(el('div', 'thumb'));
+  phone.append(el('div', 'ux-thumb'));
   stage.append(phone);
 }
 
@@ -132,7 +130,7 @@ function drawHick(stage: HTMLElement, mode: Mode, lang: Lang) {
     const items = lang === 'ru'
       ? ['Профиль', 'Пароль', 'План', 'Чеки', 'Карты', 'Адреса', 'Заказы', 'Возвраты', 'Помощь', 'Чат', 'Статус', 'О нас']
       : ['Profile', 'Password', 'Plan', 'Receipts', 'Cards', 'Addresses', 'Orders', 'Returns', 'Help', 'Chat', 'Status', 'About'];
-    const list = el('ul', 'menu');
+    const list = el('ul', 'ux-menu');
     items.forEach((item) => list.append(el('li', '', item)));
     stage.append(list);
     return;
@@ -150,9 +148,9 @@ function drawHick(stage: HTMLElement, mode: Mode, lang: Lang) {
         ['Orders', 'Orders and returns'],
         ['Help', 'Chat, status, about'],
       ];
-  const list = el('ul', 'groups');
+  const list = el('ul', 'ux-groups');
   groups.forEach(([title, meta]) => {
-    const item = el('li', 'group');
+    const item = el('li', 'ux-group');
     item.append(el('strong', '', title), el('span', '', meta));
     list.append(item);
   });
@@ -161,27 +159,27 @@ function drawHick(stage: HTMLElement, mode: Mode, lang: Lang) {
 
 function drawMiller(stage: HTMLElement, mode: Mode) {
   if (mode === 'before') {
-    stage.append(el('p', 'code', '4532015112830366'));
+    stage.append(el('p', 'ux-code', '4532015112830366'));
     return;
   }
-  const row = el('p', 'code code--chunk');
+  const row = el('p', 'ux-code ux-code--chunk');
   ['4532', '0151', '1283', '0366'].forEach((part) => row.append(el('span', '', part)));
   stage.append(row);
 }
 
 function drawJakob(stage: HTMLElement, mode: Mode, lang: Lang) {
-  const bar = el('div', `shopbar shopbar--${mode}`);
-  const logo = el('span', 'shopbar__logo', lang === 'ru' ? 'Магазин' : 'Shop');
-  const cart = el('span', 'shopbar__cart', lang === 'ru' ? 'Корзина' : 'Cart');
+  const bar = el('div', `ux-shopbar ux-shopbar--${mode}`);
+  const logo = el('span', 'ux-shopbar__logo', lang === 'ru' ? 'Магазин' : 'Shop');
+  const cart = el('span', 'ux-shopbar__cart', lang === 'ru' ? 'Корзина' : 'Cart');
   if (mode === 'before') bar.append(cart, logo);
   else bar.append(logo, cart);
   stage.append(bar);
 }
 
 function drawDoherty(stage: HTMLElement, mode: Mode, lang: Lang) {
-  const button = el('button', 'pay', lang === 'ru' ? 'Оплатить' : 'Pay') as HTMLButtonElement;
+  const button = el('button', 'ux-pay', lang === 'ru' ? 'Оплатить' : 'Pay') as HTMLButtonElement;
   button.type = 'button';
-  const status = el('p', 'pay-status', lang === 'ru' ? 'Нажмите кнопку.' : 'Press the button.');
+  const status = el('p', 'ux-pay-status', lang === 'ru' ? 'Нажмите кнопку.' : 'Press the button.');
   let timer = 0;
   button.addEventListener('click', () => {
     window.clearTimeout(timer);
@@ -213,17 +211,17 @@ function drawTesler(stage: HTMLElement, mode: Mode, lang: Lang) {
     const fields = lang === 'ru'
       ? ['Страна', 'Регион', 'Город', 'Улица', 'Дом', 'Квартира', 'Индекс', 'Телефон']
       : ['Country', 'Region', 'City', 'Street', 'Building', 'Apartment', 'Postal code', 'Phone'];
-    const list = el('ul', 'fields');
+    const list = el('ul', 'ux-fields');
     fields.forEach((name) => {
-      const item = el('li', 'field');
-      item.append(el('span', 'field__name', name), el('span', 'field__box'));
+      const item = el('li', 'ux-field');
+      item.append(el('span', '', name), el('span', 'ux-field__box'));
       list.append(item);
     });
     stage.append(list);
     return;
   }
 
-  const label = el('label', 'zip');
+  const label = el('label', 'ux-zip');
   label.append(el('span', '', lang === 'ru' ? 'Индекс' : 'Postal code'));
   const input = document.createElement('input');
   input.inputMode = 'numeric';
@@ -232,7 +230,7 @@ function drawTesler(stage: HTMLElement, mode: Mode, lang: Lang) {
   input.spellcheck = false;
   input.setAttribute('aria-describedby', 'zip-out');
   label.append(input);
-  const out = el('p', 'zip-out');
+  const out = el('p', 'ux-zip-out');
   out.id = 'zip-out';
   let timer = 0;
   const known: Record<string, { en: string; ru: string }> = {
@@ -257,51 +255,49 @@ function drawTesler(stage: HTMLElement, mode: Mode, lang: Lang) {
 
 function drawPeak(stage: HTMLElement, mode: Mode, lang: Lang) {
   if (mode === 'before') {
-    const panel = el('div', 'ending ending--dry');
-    panel.append(el('p', '', lang === 'ru' ? 'Готово' : 'Done'));
-    stage.append(panel);
+    stage.append(el('div', 'ux-ending ux-ending--dry', lang === 'ru' ? 'Готово' : 'Done'));
     return;
   }
-  const panel = el('div', 'ending ending--vivid');
+  const panel = el('div', 'ux-ending ux-ending--vivid');
   panel.append(
-    el('p', 'ending__mark', '✓'),
-    el('p', 'ending__title', lang === 'ru' ? 'Вы внутри' : "You're in"),
-    el('p', 'ending__sub', lang === 'ru' ? 'Тариф уже работает' : 'The plan is active'),
+    el('p', 'ux-ending__mark', '✓'),
+    el('p', 'ux-ending__title', lang === 'ru' ? 'Вы внутри' : "You're in"),
+    el('p', 'ux-ending__sub', lang === 'ru' ? 'Тариф уже работает' : 'The plan is active'),
   );
   stage.append(panel);
 }
 
 function drawAesthetic(stage: HTMLElement, mode: Mode, lang: Lang) {
-  const card = el('article', mode === 'before' ? 'pass pass--raw' : 'pass pass--done');
+  const card = el('article', mode === 'before' ? 'ux-pass ux-pass--raw' : 'ux-pass ux-pass--done');
   card.append(
-    el('p', 'pass__name', lang === 'ru' ? 'Дневной билет' : 'Day pass'),
-    el('p', 'pass__price', lang === 'ru' ? '900 ₽' : '$12'),
-    el('p', 'pass__meta', lang === 'ru' ? 'Сегодня · бассейн в центре' : 'Valid today · downtown pool'),
-    el('span', 'pass__btn', lang === 'ru' ? 'Забронировать' : 'Book'),
+    el('p', 'ux-pass__name', lang === 'ru' ? 'Дневной билет' : 'Day pass'),
+    el('p', 'ux-pass__price', lang === 'ru' ? '900 ₽' : '$12'),
+    el('p', 'ux-pass__meta', lang === 'ru' ? 'Сегодня · бассейн в центре' : 'Valid today · downtown pool'),
+    el('span', 'ux-pass__btn', lang === 'ru' ? 'Забронировать' : 'Book'),
   );
   stage.append(card);
 }
 
 function drawRestorff(stage: HTMLElement, mode: Mode, lang: Lang) {
   const labels = lang === 'ru' ? ['Сохранить', 'Удалить', 'Опубликовать'] : ['Save', 'Delete', 'Publish'];
-  const row = el('div', mode === 'before' ? 'trio trio--same' : 'trio trio--one');
+  const row = el('div', mode === 'before' ? 'ux-trio ux-trio--same' : 'ux-trio ux-trio--one');
   labels.forEach((label, index) => {
     const primary = mode === 'after' && index === 2;
-    row.append(el('span', primary ? 'trio__btn is-primary' : 'trio__btn', label));
+    row.append(el('span', primary ? 'ux-trio__btn is-primary' : 'ux-trio__btn', label));
   });
   stage.append(row);
 }
 
 function drawGradient(stage: HTMLElement, mode: Mode, lang: Lang) {
-  const wrap = el('div', 'goal');
-  const top = el('div', 'goal__top');
+  const wrap = el('div', 'ux-goal');
+  const top = el('div', 'ux-goal__top');
   const count = mode === 'before' ? '0/10' : '2/12';
   top.append(
     el('span', '', lang === 'ru' ? 'Штампы' : 'Stamps'),
     el('span', '', count),
   );
-  const track = el('div', 'goal__track');
-  const fill = el('div', 'goal__fill');
+  const track = el('div', 'ux-goal__track');
+  const fill = el('div', 'ux-goal__fill');
   fill.style.width = mode === 'before' ? '0%' : '16.7%';
   track.append(fill);
   track.setAttribute('role', 'img');

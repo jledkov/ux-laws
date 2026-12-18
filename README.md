@@ -35,10 +35,16 @@ The build is a static `dist/` folder with `vercel.json` rewrites, so Vercel can 
 
 ## Stack
 
-[Design Speak](https://design-speak.ledkov.design/) is one HTML file on the LEDS tokens: warm paper, ink, a single red, no decoration. This app keeps that tone. It uses Vite and vanilla TypeScript because it has routes, typed JSON, and a service worker. The dark theme uses a cool background. Inter is self-hosted, Latin and Cyrillic.
+Built on [LEDS](https://github.com/jledkov/ledkov-design/tree/main/leds) — the same design system as [Design Speak](https://design-speak.ledkov.design/). `leds.css` is the system; `src/app.css` holds only this app’s layout. Type, colour, space and components come from LEDS (`.ds-*` classes, system font, no decorative cards). Vite and vanilla TypeScript cover routes, typed JSON and the service worker.
+
+To refresh LEDS after an upstream change:
+
+```bash
+cp /path/to/ledkov-design/leds/dist/leds.css ./leds.css
+```
 
 ## License
 
 [MIT](LICENSE) © Ivan Ledkov.
 
-Inter, used to rasterize Open Graph images, is under the [SIL Open Font License](vendor/fonts/OFL.txt).
+Vendor Inter files under `vendor/fonts/` are used only at build time to rasterize Open Graph images and icons. They are under the [SIL Open Font License](vendor/fonts/OFL.txt). The live UI uses the system font, per LEDS.
