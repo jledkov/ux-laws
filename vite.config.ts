@@ -16,8 +16,8 @@ export default defineConfig({
         'sitemap.xml',
       ],
       manifest: {
-        name: 'UX Laws',
-        short_name: 'UX Laws',
+        name: 'UX Cheater',
+        short_name: 'UX Cheater',
         description: 'Win design reviews with UX laws. Bilingual EN/RU cheat sheet.',
         lang: 'en',
         dir: 'ltr',

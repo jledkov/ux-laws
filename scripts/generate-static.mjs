@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import site from '../site.json' with { type: 'json' };
 import laws from '../src/data/laws.json' with { type: 'json' };
+import situations from '../src/data/situations.json' with { type: 'json' };
 import './validate.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -80,7 +81,7 @@ fs.rmSync(ogDir, { recursive: true, force: true });
 fs.mkdirSync(ogDir, { recursive: true });
 
 writePng(path.join(ogDir, 'home.png'), card({
-  kicker: 'UX LAWS',
+  kicker: 'UX CHEATER',
   title: 'Win design reviews with UX laws',
   lines: 'Выигрывай дизайн-ревью с UX-законами',
   foot: host,
@@ -88,7 +89,7 @@ writePng(path.join(ogDir, 'home.png'), card({
 
 for (const law of laws) {
   writePng(path.join(ogDir, `${law.slug}.png`), card({
-    kicker: 'UX LAWS',
+    kicker: 'UX CHEATER',
     title: law.name.en,
     lines: `${law.name.ru}. ${law.summary.en}`,
     foot: host,
@@ -120,7 +121,9 @@ const paths = [
   ['/en/situations', '/ru/situations'],
   ['/en/quiz', '/ru/quiz'],
   ...laws.map((law) => [`/en/law/${law.slug}`, `/ru/law/${law.slug}`]),
+  ...situations.map((item) => [`/en/situations/${item.id}`, `/ru/situations/${item.id}`]),
 ];
+
 
 const urls = paths.map(([en, ru]) => `  <url>
     <loc>${siteUrl}${en}</loc>

@@ -5,15 +5,11 @@ import quiz from '../src/data/quiz.json' with { type: 'json' };
 const errors = [];
 const fail = (message) => errors.push(message);
 const slugs = new Set(laws.map((law) => law.slug));
-const demos = new Set([
-  'fitts', 'hick', 'miller', 'jakob', 'doherty', 'tesler',
-  'peak-end', 'aesthetic', 'von-restorff', 'goal-gradient',
-]);
 
 if (laws.length !== 10) fail(`expected 10 laws, got ${laws.length}`);
 for (const law of laws) {
   if (!law.slug || !slugs.has(law.slug)) fail(`bad slug ${law.slug}`);
-  for (const key of ['name', 'summary', 'details']) {
+  for (const key of ['name', 'author', 'summary', 'details']) {
     if (!law[key]?.en || !law[key]?.ru) fail(`${law.slug} missing ${key}`);
   }
   if (!Array.isArray(law.phrases) || law.phrases.length < 2) fail(`${law.slug} needs 2 phrases`);
@@ -22,7 +18,6 @@ for (const law of laws) {
   for (const phrase of law.phrases) {
     if (!phrase.en || !phrase.ru) fail(`${law.slug} phrase missing a language`);
   }
-  if (!demos.has(law.demo)) fail(`${law.slug} demo ${law.demo} is not registered`);
   if (!Array.isArray(law.related) || law.related.length !== 2) fail(`${law.slug} needs 2 related laws`);
   for (const related of law.related ?? []) {
     if (!slugs.has(related) || related === law.slug) fail(`${law.slug} related ${related}`);
@@ -56,7 +51,6 @@ for (const question of quiz) {
   for (const option of question.options) {
     if (!slugs.has(option)) fail(`${question.id} option ${option}`);
   }
-  if (question.demo && !demos.has(question.demo)) fail(`${question.id} demo`);
   answers.add(question.answer);
 }
 for (const slug of slugs) {

@@ -1,24 +1,27 @@
 import { SITE_NAME } from './site';
 import { tx } from './i18n';
 import { leavePage } from './lifecycle';
-import { parsePath, pathFor, type Route } from './router';
-import { getStoredLang, setStoredLang, setStoredTheme, type ThemeChoice } from './storage';
+import { isTab, parsePath, pathFor, type Route } from './router';
+import { getStoredLang, setStoredLang } from './storage';
 import type { Lang } from './types';
 import { homeTitle, viewHome } from './views/home';
-import { lawTitle, viewLaw } from './views/law';
+import { lawTitle, viewLaw, viewMissing } from './views/law';
 import { invalidateCards, quizTitle, viewQuiz } from './views/quiz';
-import { situationsTitle, viewSituations } from './views/situations';
+import { settingsTitle, viewSettings } from './views/settings';
+import { situationTitle, situationsTitle, viewSituation, viewSituations } from './views/situations';
 
-let activeLang: Lang = 'en';
+type Gate = 'welcome' | 'language' | null;
+
+let gate: Gate = null;
 
 export function boot(): void {
   const parsed = parsePath(location.pathname);
   if (!parsed.lang) {
     const lang = getStoredLang() ?? detectLang();
-    setStoredLang(lang);
     location.replace(pathFor(lang, parsed.route.name === 'notfound' ? { name: 'home' } : parsed.route) + location.hash);
     return;
   }
+  if (!getStoredLang() && parsed.route.name === 'home') gate = 'welcome';
   document.documentElement.setAttribute('data-accent', 'red');
   render(false);
   window.addEventListener('popstate', () => render(true));
@@ -35,13 +38,25 @@ function render(focus: boolean): void {
   invalidateCards();
   const parsed = parsePath(location.pathname);
   const lang = parsed.lang ?? 'en';
-  activeLang = lang;
   document.documentElement.lang = lang;
-  document.title = pageTitle(lang, parsed.route);
 
   const app = document.getElementById('app');
   if (!app) return;
   app.replaceChildren();
+
+  if (gate && parsed.route.name === 'home' && !getStoredLang()) {
+    document.title = `${SITE_NAME}`;
+    document.body.classList.add('is-poster');
+    syncThemeColor(true);
+    app.append(gate === 'welcome' ? welcomePoster(lang) : languagePoster());
+    if (focus) app.querySelector('h1')?.focus();
+    return;
+  }
+
+  gate = null;
+  document.body.classList.remove('is-poster');
+  syncThemeColor(false);
+  document.title = pageTitle(lang, parsed.route);
 
   const skip = document.createElement('a');
   skip.className = 'ux-skip';
@@ -49,8 +64,11 @@ function render(focus: boolean): void {
   skip.textContent = tx('skip', lang);
 
   const shell = document.createElement('div');
-  shell.className = 'ds-app';
-  shell.append(header(lang, parsed.route), tools(lang, parsed.route));
+  const screen = !isTab(parsed.route);
+  shell.className = screen ? 'ds-app screen' : 'ds-app';
+
+  if (screen) shell.append(backLink(lang, parsed.route));
+  else shell.append(header(lang, parsed.route));
 
   const main = document.createElement('main');
   main.id = 'content';
@@ -59,10 +77,13 @@ function render(focus: boolean): void {
   if (parsed.route.name === 'home') viewHome(main, lang);
   else if (parsed.route.name === 'law') viewLaw(main, lang, parsed.route.slug);
   else if (parsed.route.name === 'situations') viewSituations(main, lang);
+  else if (parsed.route.name === 'situation') viewSituation(main, lang, parsed.route.id);
   else if (parsed.route.name === 'quiz') viewQuiz(main, lang);
-  else viewNotFound(main, lang);
+  else if (parsed.route.name === 'settings') viewSettings(main, lang);
+  else viewMissing(main, lang);
 
-  shell.append(main, footer(lang));
+  shell.append(main);
+  if (isTab(parsed.route)) shell.append(settingsFoot(lang));
   app.append(skip, shell);
 
   if (focus) {
@@ -71,10 +92,91 @@ function render(focus: boolean): void {
   }
 }
 
+function welcomePoster(lang: Lang): HTMLElement {
+  const poster = document.createElement('section');
+  poster.className = 'ds-poster';
+  const top = document.createElement('div');
+  top.className = 'poster-top';
+  const label = document.createElement('h1');
+  label.className = 'ds-poster__label';
+  label.tabIndex = -1;
+  label.textContent = SITE_NAME;
+  top.append(label);
+
+  const body = document.createElement('div');
+  body.className = 'ds-poster__body';
+  const strong = document.createElement('p');
+  strong.className = 'ds-poster__strong';
+  strong.textContent = tx('welcome', lang);
+  body.append(strong);
+
+  const bottom = document.createElement('div');
+  bottom.className = 'ds-poster__bottom';
+  const next = document.createElement('button');
+  next.type = 'button';
+  next.className = 'ds-action ds-action--on-accent ds-arrow';
+  next.textContent = tx('continue', lang);
+  next.addEventListener('click', () => {
+    gate = 'language';
+    render(true);
+  });
+  bottom.append(next);
+  poster.append(top, body, bottom);
+  return poster;
+}
+
+function languagePoster(): HTMLElement {
+  const poster = document.createElement('section');
+  poster.className = 'ds-poster';
+  const top = document.createElement('div');
+  top.className = 'poster-top';
+  const label = document.createElement('h1');
+  label.className = 'ds-poster__label';
+  label.tabIndex = -1;
+  label.textContent = SITE_NAME;
+  top.append(label);
+
+  const body = document.createElement('div');
+  body.className = 'ds-poster__body';
+  const question = document.createElement('p');
+  question.className = 'ds-poster__question';
+  question.textContent = tx('languageQuestion', 'en');
+  const note = document.createElement('p');
+  note.className = 'ds-poster__note';
+  note.textContent = tx('languageQuestion', 'ru');
+  body.append(question, note);
+
+  const bottom = document.createElement('div');
+  bottom.className = 'ds-poster__bottom';
+  bottom.append(languageChoice('en', 'English'), languageChoice('ru', 'Русский'));
+  poster.append(top, body, bottom);
+  return poster;
+}
+
+function languageChoice(target: Lang, label: string): HTMLButtonElement {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'ds-poster__answer';
+  button.lang = target;
+  button.textContent = label;
+  button.addEventListener('click', () => {
+    setStoredLang(target);
+    gate = null;
+    const next = pathFor(target, { name: 'home' });
+    if (next !== location.pathname) history.replaceState(null, '', next);
+    render(true);
+  });
+  return button;
+}
+
 function pageTitle(lang: Lang, route: Route): string {
   if (route.name === 'home') return `${homeTitle(lang)} · ${SITE_NAME}`;
   if (route.name === 'situations') return `${situationsTitle(lang)} · ${SITE_NAME}`;
+  if (route.name === 'situation') {
+    return `${situationTitle(lang, route.id) ?? tx('notFoundTitle', lang)} · ${SITE_NAME}`;
+  }
   if (route.name === 'quiz') return `${quizTitle(lang)} · ${SITE_NAME}`;
+  if (route.name === 'settings') return `${settingsTitle(lang)} · ${SITE_NAME}`;
   if (route.name === 'law') {
     return `${lawTitle(lang, route.slug) ?? tx('notFoundTitle', lang)} · ${SITE_NAME}`;
   }
@@ -86,109 +188,53 @@ function header(lang: Lang, route: Route): HTMLElement {
   nav.className = 'ds-pivot';
   nav.setAttribute('aria-label', SITE_NAME);
   nav.append(
-    navLink(lang, { name: 'home' }, SITE_NAME, route),
+    navLink(lang, { name: 'home' }, tx('navLaws', lang), route),
     navLink(lang, { name: 'situations' }, tx('navSituations', lang), route),
     navLink(lang, { name: 'quiz' }, tx('navQuiz', lang), route),
   );
   return nav;
 }
 
-function tools(lang: Lang, route: Route): HTMLElement {
-  const row = document.createElement('div');
-  row.className = 'ux-tools';
-
-  const langs = document.createElement('div');
-  langs.className = 'ds-toggle';
-  langs.setAttribute('role', 'group');
-  langs.setAttribute('aria-label', tx('lang', lang));
-  langs.append(langLink('en', lang, route), langLink('ru', lang, route));
-
-  const theme = document.createElement('button');
-  theme.type = 'button';
-  theme.className = 'ds-textbutton';
-  theme.dataset.themeToggle = 'true';
-  syncThemeButton(theme, lang);
-  theme.addEventListener('click', () => {
-    const next: ThemeChoice = effectiveTheme() === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
-    setStoredTheme(next);
-    syncThemeButton(theme, activeLang);
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', next === 'dark' ? '#121210' : '#f4f3ee');
-  });
-
-  row.append(langs, theme);
-  return row;
-}
-
 function navLink(lang: Lang, route: Route, label: string, current: Route): HTMLAnchorElement {
   const link = document.createElement('a');
   link.href = pathFor(lang, route);
   link.textContent = label;
-  const on =
-    route.name === current.name
-    || (route.name === 'home' && current.name === 'law');
-  if (on) link.setAttribute('aria-current', 'true');
+  if (route.name === current.name) link.setAttribute('aria-current', 'true');
   return link;
 }
 
-function langLink(target: Lang, lang: Lang, route: Route): HTMLAnchorElement {
+function backLink(lang: Lang, route: Route): HTMLAnchorElement {
   const link = document.createElement('a');
-  link.href = pathFor(target, route.name === 'notfound' ? { name: 'home' } : route) + location.hash;
-  link.lang = target;
-  link.hreflang = target;
-  link.dataset.switchLang = target;
-  link.setAttribute('role', 'radio');
-  link.setAttribute('aria-checked', target === lang ? 'true' : 'false');
-  link.textContent = target.toUpperCase();
-  return link;
-}
-
-function effectiveTheme(): ThemeChoice {
-  const set = document.documentElement.dataset.theme;
-  if (set === 'light' || set === 'dark') return set;
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-}
-
-function syncThemeButton(button: HTMLButtonElement, lang: Lang): void {
-  const dark = effectiveTheme() === 'dark';
-  button.textContent = dark ? tx('themeLight', lang) : tx('themeDark', lang);
-  button.setAttribute('aria-pressed', dark ? 'true' : 'false');
-  button.setAttribute('aria-label', dark ? tx('themeToLight', lang) : tx('themeToDark', lang));
-}
-
-function footer(lang: Lang): HTMLElement {
-  const node = document.createElement('footer');
-  node.className = 'ux-foot';
-  const companion = document.createElement('p');
-  const designSpeak = document.createElement('a');
-  designSpeak.className = 'ds-link';
-  designSpeak.href = 'https://design-speak.ledkov.design/';
-  designSpeak.textContent = 'Design Speak';
-  companion.append(`${tx('footerCompanion', lang)} `, designSpeak);
-  const credit = document.createElement('p');
-  const author = document.createElement('a');
-  author.className = 'ds-link';
-  author.href = 'https://ledkov.design';
-  author.textContent = 'Ivan Ledkov';
-  credit.append(`${tx('madeBy', lang)} `, author, `. ${tx('footerPrivacy', lang)}`);
-  node.append(companion, credit);
-  return node;
-}
-
-function viewNotFound(main: HTMLElement, lang: Lang): void {
-  const h1 = document.createElement('h1');
-  h1.className = 'ds-t-heading-l ds-trim-end';
-  h1.tabIndex = -1;
-  h1.textContent = tx('notFoundTitle', lang);
-  const p = document.createElement('p');
-  p.className = 'ds-lead ds-lead--wide';
-  p.textContent = tx('notFoundBody', lang);
-  const link = document.createElement('a');
-  link.className = 'ds-action ds-arrow';
-  link.href = pathFor(lang, { name: 'home' });
+  link.className = 'ds-action ds-arrow-start screen-back';
   link.textContent = tx('back', lang);
-  main.append(h1, p, link);
+  if (route.name === 'law') link.href = pathFor(lang, { name: 'home' });
+  else if (route.name === 'situation') link.href = pathFor(lang, { name: 'situations' });
+  else link.href = pathFor(lang, { name: 'home' });
+  return link;
+}
+
+function settingsFoot(lang: Lang): HTMLElement {
+  const foot = document.createElement('div');
+  foot.className = 'foot';
+  const link = document.createElement('a');
+  link.className = 'ds-textbutton';
+  link.href = pathFor(lang, { name: 'settings' });
+  link.textContent = tx('navSettings', lang);
+  foot.append(link);
+  return foot;
+}
+
+function syncThemeColor(poster: boolean): void {
+  const meta = document.querySelector('meta[name="theme-color"]:not([media])')
+    ?? document.querySelector('meta[name="theme-color"]');
+  if (!meta) return;
+  if (poster) {
+    meta.setAttribute('content', '#e12d1b');
+    return;
+  }
+  const theme = document.documentElement.dataset.theme;
+  const dark = theme === 'dark' || (theme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  meta.setAttribute('content', dark ? '#121210' : '#f4f3ee');
 }
 
 function onClick(event: MouseEvent): void {

@@ -1,7 +1,7 @@
 import { downloadBlob, renderResultCard, xIntent } from '../card';
 import { lawBySlug, quizPool } from '../content';
-import { mountDemo } from '../demos';
 import { tx, rankTitle } from '../i18n';
+import { SITE_NAME } from '../site';
 import { onLeave } from '../lifecycle';
 import { pathFor } from '../router';
 import { getBest, recordScore } from '../storage';
@@ -74,17 +74,10 @@ function viewQuestion(main: HTMLElement, lang: Lang, state: Run): void {
 
   main.append(kicker, h1);
 
-  if (current.question.demo) {
-    const host = document.createElement('div');
-    host.className = 'ux-demo';
-    mountDemo(current.question.demo, host, lang, false);
-    main.append(host);
-  }
-
   const group = document.createElement('div');
   group.className = 'ds-group ux-mt-4';
   group.setAttribute('role', 'group');
-  group.setAttribute('aria-label', tx('quizTitle', lang));
+  group.setAttribute('aria-label', tx('navQuiz', lang));
 
   const feedback = document.createElement('div');
   feedback.className = 'ds-verdict';
@@ -178,7 +171,7 @@ function viewResult(main: HTMLElement, lang: Lang, state: Run): void {
   result.className = 'ds-result ux-result-bleed';
   const label = document.createElement('p');
   label.className = 'ds-poster__label';
-  label.textContent = tx('result', lang);
+  label.textContent = SITE_NAME;
   const number = document.createElement('h1');
   number.className = 'ds-result__number ds-trim-end';
   number.tabIndex = -1;
@@ -270,7 +263,7 @@ function viewResult(main: HTMLElement, lang: Lang, state: Run): void {
     image.hidden = false;
     status.hidden = true;
     download.disabled = false;
-    download.addEventListener('click', () => downloadBlob(blob, `ux-laws-${score}-of-8.png`));
+    download.addEventListener('click', () => downloadBlob(blob, `ux-cheater-${score}-of-8.png`));
   }).catch(() => {
     if (gen !== cardGen) return;
     status.textContent = tx('copyFail', lang);

@@ -1,7 +1,10 @@
 [
   {
     "slug": "fitts",
-    "name": { "en": "Fitts's Law", "ru": "Закон Фиттса" },
+    "name": {
+      "en": "Fitts's Law",
+      "ru": "Закон Фиттса"
+    },
     "summary": {
       "en": "Time to reach a target depends on its distance and size.",
       "ru": "Время до цели зависит от расстояния до неё и её размера."
@@ -23,12 +26,22 @@
       }
     ],
     "demo": "fitts",
-    "related": ["von-restorff", "jakob"],
-    "source": "https://lawsofux.com/fittss-law/"
+    "related": [
+      "von-restorff",
+      "jakob"
+    ],
+    "source": "https://lawsofux.com/fittss-law/",
+    "author": {
+      "en": "Paul Fitts",
+      "ru": "Пол Фиттс"
+    }
   },
   {
     "slug": "hick",
-    "name": { "en": "Hick's Law", "ru": "Закон Хика" },
+    "name": {
+      "en": "Hick's Law",
+      "ru": "Закон Хика"
+    },
     "summary": {
       "en": "Decision time grows with the number and complexity of choices.",
       "ru": "Время решения растёт с количеством и сложностью вариантов."
@@ -50,12 +63,22 @@
       }
     ],
     "demo": "hick",
-    "related": ["miller", "tesler"],
-    "source": "https://lawsofux.com/hicks-law/"
+    "related": [
+      "miller",
+      "tesler"
+    ],
+    "source": "https://lawsofux.com/hicks-law/",
+    "author": {
+      "en": "William Edmund Hick",
+      "ru": "Уильям Эдмунд Хик"
+    }
   },
   {
     "slug": "miller",
-    "name": { "en": "Miller's Law", "ru": "Закон Миллера" },
+    "name": {
+      "en": "Miller's Law",
+      "ru": "Закон Миллера"
+    },
     "summary": {
       "en": "People hold roughly 7 (plus or minus 2) items in working memory.",
       "ru": "В рабочей памяти держится около 7 ± 2 элементов."
@@ -77,12 +100,22 @@
       }
     ],
     "demo": "miller",
-    "related": ["hick", "tesler"],
-    "source": "https://lawsofux.com/millers-law/"
+    "related": [
+      "hick",
+      "tesler"
+    ],
+    "source": "https://lawsofux.com/millers-law/",
+    "author": {
+      "en": "George A. Miller",
+      "ru": "Джордж Миллер"
+    }
   },
   {
     "slug": "jakob",
-    "name": { "en": "Jakob's Law", "ru": "Закон Якоба" },
+    "name": {
+      "en": "Jakob's Law",
+      "ru": "Закон Якоба"
+    },
     "summary": {
       "en": "Users spend most of their time on other sites and expect yours to work the same way.",
       "ru": "Пользователи большую часть времени проводят на других сайтах и ждут, что ваш работает так же."
@@ -104,12 +137,22 @@
       }
     ],
     "demo": "jakob",
-    "related": ["fitts", "von-restorff"],
-    "source": "https://lawsofux.com/jakobs-law/"
+    "related": [
+      "fitts",
+      "von-restorff"
+    ],
+    "source": "https://lawsofux.com/jakobs-law/",
+    "author": {
+      "en": "Jakob Nielsen",
+      "ru": "Якоб Нильсен"
+    }
   },
   {
     "slug": "doherty",
-    "name": { "en": "Doherty Threshold", "ru": "Порог Доэрти" },
+    "name": {
+      "en": "Doherty Threshold",
+      "ru": "Порог Доэрти"
+    },
     "summary": {
       "en": "Productivity soars when the system responds in under ~400 ms.",
       "ru": "Продуктивность растёт, когда система отвечает быстрее ~400 мс."
@@ -131,12 +174,22 @@
       }
     ],
     "demo": "doherty",
-    "related": ["peak-end", "aesthetic"],
-    "source": "https://lawsofux.com/doherty-threshold/"
+    "related": [
+      "peak-end",
+      "aesthetic"
+    ],
+    "source": "https://lawsofux.com/doherty-threshold/",
+    "author": {
+      "en": "Walter J. Doherty",
+      "ru": "Уолтер Доэрти"
+    }
   },
   {
     "slug": "tesler",
-    "name": { "en": "Tesler's Law", "ru": "Закон Теслера" },
+    "name": {
+      "en": "Tesler's Law",
+      "ru": "Закон Теслера"
+    },
     "summary": {
       "en": "Every system has complexity that can't be removed, only moved.",
       "ru": "У каждой системы есть сложность, которую нельзя убрать, только перенести."
@@ -158,12 +211,22 @@
       }
     ],
     "demo": "tesler",
-    "related": ["hick", "miller"],
-    "source": "https://lawsofux.com/teslers-law/"
+    "related": [
+      "hick",
+      "miller"
+    ],
+    "source": "https://lawsofux.com/teslers-law/",
+    "author": {
+      "en": "Larry Tesler",
+      "ru": "Ларри Теслер"
+    }
   },
   {
     "slug": "peak-end",
-    "name": { "en": "Peak-End Rule", "ru": "Правило пика и конца" },
+    "name": {
+      "en": "Peak-End Rule",
+      "ru": "Правило пика и конца"
+    },
     "summary": {
       "en": "People judge an experience by its peak and its end.",
       "ru": "Опыт оценивают по самому яркому моменту и по финалу."
@@ -185,12 +248,22 @@
       }
     ],
     "demo": "peak-end",
-    "related": ["aesthetic", "doherty"],
-    "source": "https://lawsofux.com/peak-end-rule/"
+    "related": [
+      "aesthetic",
+      "doherty"
+    ],
+    "source": "https://lawsofux.com/peak-end-rule/",
+    "author": {
+      "en": "Daniel Kahneman",
+      "ru": "Даниэль Канеман"
+    }
   },
   {
     "slug": "aesthetic",
-    "name": { "en": "Aesthetic-Usability Effect", "ru": "Эффект эстетики-юзабилити" },
+    "name": {
+      "en": "Aesthetic-Usability Effect",
+      "ru": "Эффект эстетики-юзабилити"
+    },
     "summary": {
       "en": "Users perceive attractive design as more usable.",
       "ru": "Красивый интерфейс воспринимается как более удобный."
@@ -212,12 +285,22 @@
       }
     ],
     "demo": "aesthetic",
-    "related": ["peak-end", "von-restorff"],
-    "source": "https://lawsofux.com/aesthetic-usability-effect/"
+    "related": [
+      "peak-end",
+      "von-restorff"
+    ],
+    "source": "https://lawsofux.com/aesthetic-usability-effect/",
+    "author": {
+      "en": "Masaaki Kurosu and Kaori Kashimura",
+      "ru": "Масааки Куросу и Каори Касимура"
+    }
   },
   {
     "slug": "von-restorff",
-    "name": { "en": "Von Restorff Effect", "ru": "Эффект фон Ресторфф" },
+    "name": {
+      "en": "Von Restorff Effect",
+      "ru": "Эффект фон Ресторфф"
+    },
     "summary": {
       "en": "The item that differs from the rest is most likely to be remembered.",
       "ru": "Запоминается то, что отличается от остального."
@@ -239,12 +322,22 @@
       }
     ],
     "demo": "von-restorff",
-    "related": ["fitts", "aesthetic"],
-    "source": "https://lawsofux.com/von-restorff-effect/"
+    "related": [
+      "fitts",
+      "aesthetic"
+    ],
+    "source": "https://lawsofux.com/von-restorff-effect/",
+    "author": {
+      "en": "Hedwig von Restorff",
+      "ru": "Хедвиг фон Ресторфф"
+    }
   },
   {
     "slug": "goal-gradient",
-    "name": { "en": "Goal-Gradient Effect", "ru": "Эффект градиента цели" },
+    "name": {
+      "en": "Goal-Gradient Effect",
+      "ru": "Эффект градиента цели"
+    },
     "summary": {
       "en": "Motivation rises as people get closer to a goal.",
       "ru": "Мотивация растёт по мере приближения к цели."
@@ -266,7 +359,14 @@
       }
     ],
     "demo": "goal-gradient",
-    "related": ["peak-end", "doherty"],
-    "source": "https://lawsofux.com/goal-gradient-effect/"
+    "related": [
+      "peak-end",
+      "doherty"
+    ],
+    "source": "https://lawsofux.com/goal-gradient-effect/",
+    "author": {
+      "en": "Clark L. Hull",
+      "ru": "Кларк Халл"
+    }
   }
 ]

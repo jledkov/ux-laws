@@ -7,10 +7,11 @@ export type Localized = { en: string; ru: string };
 export type Law = {
   slug: string;
   name: Localized;
+  author: Localized;
   summary: Localized;
   details: Localized;
   phrases: { tone: Tone; en: string; ru: string }[];
-  demo: string;
+  demo?: string;
   related: string[];
   source: string;
 };

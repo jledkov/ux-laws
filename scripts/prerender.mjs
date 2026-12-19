@@ -3,11 +3,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import site from '../site.json' with { type: 'json' };
 import laws from '../src/data/laws.json' with { type: 'json' };
+import situations from '../src/data/situations.json' with { type: 'json' };
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const siteUrl = site.url.replace(/\/$/, '');
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
+const name = site.name;
 
 function seo({ title, description, route, image, lang }) {
   const url = `${siteUrl}${route}`;
@@ -24,7 +26,7 @@ function seo({ title, description, route, image, lang }) {
     <link rel="alternate" hreflang="ru" href="${siteUrl}${ru}" />
     <link rel="alternate" hreflang="x-default" href="${siteUrl}${en}" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="${escapeHtml(site.name)}" />
+    <meta property="og:site_name" content="${escapeHtml(name)}" />
     <meta property="og:title" content="${escapeHtml(title)}" />
     <meta property="og:description" content="${escapeHtml(description)}" />
     <meta property="og:url" content="${url}" />
@@ -48,58 +50,88 @@ function escapeHtml(value) {
 }
 
 const homeEn = {
-  title: 'Win design reviews with UX laws · UX Laws',
+  title: `UX Laws · ${name}`,
   description: 'Ten laws, a phrase for the review, and a two-minute quiz. English and Russian.',
   image: '/og/home.png',
 };
 const homeRu = {
-  title: 'Выигрывай дизайн-ревью с UX-законами · UX Laws',
+  title: `UX-законы · ${name}`,
   description: 'Десять законов, фраза для ревью и квиз на две минуты. English и русский.',
   image: '/og/home.png',
 };
-const situations = {
+const situationsMeta = {
   en: {
-    title: 'Situations · UX Laws',
+    title: `Situations · ${name}`,
     description: 'Find the law by the situation in front of you, then copy a review phrase.',
   },
   ru: {
-    title: 'Ситуации · UX Laws',
+    title: `Ситуации · ${name}`,
     description: 'Найдите закон по ситуации перед вами и скопируйте фразу для ревью.',
   },
 };
 const quiz = {
   en: {
-    title: 'Quiz · UX Laws',
+    title: `Quiz · ${name}`,
     description: 'Eight questions. Which UX law is this? A shareable result card at the end.',
   },
   ru: {
-    title: 'Квиз · UX Laws',
+    title: `Квиз · ${name}`,
     description: 'Восемь вопросов. Какой UX-закон здесь? В конце — карточка результата.',
+  },
+};
+const settings = {
+  en: {
+    title: `Settings · ${name}`,
+    description: 'Language, theme, and app version. Answers stay in the browser.',
+  },
+  ru: {
+    title: `Настройки · ${name}`,
+    description: 'Язык, тема и версия приложения. Ответы остаются в браузере.',
   },
 };
 
 const pages = [
   ['/en', { ...homeEn, route: '/en', lang: 'en' }],
   ['/ru', { ...homeRu, route: '/ru', lang: 'ru' }],
-  ['/en/situations', { ...situations.en, route: '/en/situations', image: '/og/home.png', lang: 'en' }],
-  ['/ru/situations', { ...situations.ru, route: '/ru/situations', image: '/og/home.png', lang: 'ru' }],
+  ['/en/situations', { ...situationsMeta.en, route: '/en/situations', image: '/og/home.png', lang: 'en' }],
+  ['/ru/situations', { ...situationsMeta.ru, route: '/ru/situations', image: '/og/home.png', lang: 'ru' }],
   ['/en/quiz', { ...quiz.en, route: '/en/quiz', image: '/og/home.png', lang: 'en' }],
   ['/ru/quiz', { ...quiz.ru, route: '/ru/quiz', image: '/og/home.png', lang: 'ru' }],
+  ['/en/settings', { ...settings.en, route: '/en/settings', image: '/og/home.png', lang: 'en' }],
+  ['/ru/settings', { ...settings.ru, route: '/ru/settings', image: '/og/home.png', lang: 'ru' }],
 ];
 
 for (const law of laws) {
   pages.push([`/en/law/${law.slug}`, {
-    title: `${law.name.en} · UX Laws`,
+    title: `${law.name.en} · ${name}`,
     description: law.summary.en,
     route: `/en/law/${law.slug}`,
     image: `/og/${law.slug}.png`,
     lang: 'en',
   }]);
   pages.push([`/ru/law/${law.slug}`, {
-    title: `${law.name.ru} · UX Laws`,
+    title: `${law.name.ru} · ${name}`,
     description: law.summary.ru,
     route: `/ru/law/${law.slug}`,
     image: `/og/${law.slug}.png`,
+    lang: 'ru',
+  }]);
+}
+
+for (const situation of situations) {
+  const law = laws.find((item) => item.slug === situation.law);
+  pages.push([`/en/situations/${situation.id}`, {
+    title: `${situation.text.en} · ${name}`,
+    description: law ? law.summary.en : situation.text.en,
+    route: `/en/situations/${situation.id}`,
+    image: '/og/home.png',
+    lang: 'en',
+  }]);
+  pages.push([`/ru/situations/${situation.id}`, {
+    title: `${situation.text.ru} · ${name}`,
+    description: law ? law.summary.ru : situation.text.ru,
+    route: `/ru/situations/${situation.id}`,
+    image: '/og/home.png',
     lang: 'ru',
   }]);
 }

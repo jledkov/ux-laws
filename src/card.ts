@@ -27,7 +27,7 @@ export async function renderResultCard(opts: {
 
   ctx.fillStyle = ACCENT;
   ctx.font = `700 28px ${FONT}`;
-  ctx.fillText('UX LAWS', 80, 108);
+  ctx.fillText('UX CHEATER', 80, 108);
 
   ctx.fillStyle = INK;
   const scoreText = `${opts.score}/8`;
@@ -73,8 +73,8 @@ export function downloadBlob(blob: Blob, filename: string): void {
 
 export function xIntent(lang: Lang, score: number, title: string): string {
   const text = lang === 'ru'
-    ? `Я набрал ${score}/8 в UX Laws — ${title}.`
-    : `I scored ${score}/8 on UX Laws — ${title}.`;
+    ? `Я набрал ${score}/8 в UX Cheater — ${title}.`
+    : `I scored ${score}/8 on UX Cheater — ${title}.`;
   const url = `${location.origin}/${lang}`;
   return `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
 }

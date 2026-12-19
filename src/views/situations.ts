@@ -1,99 +1,162 @@
 import { copyText } from '../copy';
-import { lawBySlug, situations } from '../content';
+import { lawBySlug, laws, situationById, situations } from '../content';
 import { tx } from '../i18n';
 import { pathFor } from '../router';
+import { matchSituation } from '../search';
 import { toast } from '../toast';
-import type { Lang } from '../types';
+import type { Lang, Situation } from '../types';
 
-let openId: string | null = null;
+let query = '';
 
 export function situationsTitle(lang: Lang): string {
   return tx('navSituations', lang);
 }
 
+export function situationTitle(lang: Lang, id: string): string | null {
+  const situation = situationById(id);
+  return situation ? situation.text[lang] : null;
+}
+
 export function viewSituations(main: HTMLElement, lang: Lang): void {
   if (location.hash) {
     const id = decodeURIComponent(location.hash.slice(1));
-    if (situations.some((item) => item.id === id)) openId = id;
+    if (situationById(id)) {
+      history.replaceState(null, '', pathFor(lang, { name: 'situation', id }));
+      document.dispatchEvent(new Event('ux-laws:render'));
+      return;
+    }
   }
 
   const h1 = document.createElement('h1');
-  h1.className = 'ds-t-heading-l ds-trim-end';
+  h1.className = 'ds-sr-only';
   h1.tabIndex = -1;
   h1.textContent = tx('navSituations', lang);
-  const lede = document.createElement('p');
-  lede.className = 'ds-lead ds-lead--wide ux-mt-2';
-  lede.textContent = tx('situationsLead', lang);
 
-  const group = document.createElement('div');
-  group.className = 'ds-group';
+  const form = document.createElement('form');
+  form.className = 'ds-group';
+  form.setAttribute('role', 'search');
+  form.addEventListener('submit', (event) => event.preventDefault());
 
-  situations.forEach((situation) => {
-    const law = lawBySlug(situation.law);
-    if (!law) return;
-    const phrase = law.phrases[situation.phraseIndex] ?? law.phrases[0];
-    const open = openId === situation.id;
+  const label = document.createElement('label');
+  label.className = 'ds-t-label';
+  label.htmlFor = 'situation-search';
+  label.textContent = tx('searchLabel', lang);
 
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'ds-unit';
-    button.setAttribute('aria-expanded', open ? 'true' : 'false');
-    const panelId = `sit-${situation.id}`;
-    button.setAttribute('aria-controls', panelId);
-    button.id = `sit-btn-${situation.id}`;
-    const title = document.createElement('div');
-    title.className = 'ds-unit__title';
-    title.textContent = situation.text[lang];
-    const sub = document.createElement('div');
-    sub.className = 'ds-unit__sub';
-    sub.textContent = law.name[lang];
-    button.append(title, sub);
+  const input = document.createElement('input');
+  input.id = 'situation-search';
+  input.className = 'ux-search';
+  input.type = 'search';
+  input.name = 'q';
+  input.autocomplete = 'off';
+  input.enterKeyHint = 'search';
+  input.placeholder = tx('searchPh', lang);
+  input.value = query;
+  input.addEventListener('input', () => {
+    query = input.value;
+    paint();
+  });
+  form.append(label, input);
 
-    const panel = document.createElement('div');
-    panel.id = panelId;
-    panel.setAttribute('role', 'region');
-    panel.setAttribute('aria-labelledby', button.id);
-    panel.hidden = !open;
-    panel.className = 'ux-sit-panel';
-    const quote = document.createElement('p');
-    quote.className = 'ux-phrase__text';
-    quote.textContent = phrase?.[lang] ?? '';
-    const actions = document.createElement('div');
-    actions.className = 'ux-actions';
-    const copy = document.createElement('button');
-    copy.type = 'button';
-    copy.className = 'ds-textbutton';
-    copy.textContent = tx('copy', lang);
-    copy.addEventListener('click', async () => {
-      const ok = await copyText(phrase?.[lang] ?? '');
-      toast(ok ? tx('copied', lang) : tx('copyFail', lang));
+  const status = document.createElement('p');
+  status.className = 'ds-sr-only';
+  status.setAttribute('aria-live', 'polite');
+
+  const body = document.createElement('div');
+  main.append(h1, form, status, body);
+
+  const paint = () => {
+    body.replaceChildren();
+    const q = query.trim();
+    const found = q ? situations.filter((item) => matchSituation(item, q, lang)) : situations;
+    status.textContent = q
+      ? (found.length
+        ? (lang === 'ru' ? `Найдено: ${found.length}` : `Found: ${found.length}`)
+        : tx('noMatch', lang))
+      : '';
+    if (!found.length) {
+      const empty = document.createElement('p');
+      empty.className = 'ds-muted ux-mt-3';
+      empty.textContent = tx('noMatch', lang);
+      body.append(empty);
+      return;
+    }
+    laws.forEach((law) => {
+      const rows = found.filter((item) => item.law === law.slug);
+      if (!rows.length) return;
+      const section = document.createElement('section');
+      section.className = 'ds-group';
+      const heading = document.createElement('h2');
+      heading.className = 'ds-section-title';
+      heading.textContent = law.name[lang];
+      section.append(heading);
+      rows.forEach((situation) => section.append(situationRow(situation, lang)));
+      body.append(section);
     });
+  };
+
+  paint();
+}
+
+function situationRow(situation: Situation, lang: Lang): HTMLAnchorElement {
+  const link = document.createElement('a');
+  link.className = 'ds-unit';
+  link.href = pathFor(lang, { name: 'situation', id: situation.id });
+  const title = document.createElement('div');
+  title.className = 'ds-unit__title ds-arrow';
+  title.textContent = situation.text[lang];
+  link.append(title);
+  return link;
+}
+
+export function viewSituation(main: HTMLElement, lang: Lang, id: string): void {
+  const situation = situationById(id);
+  const law = situation ? lawBySlug(situation.law) : undefined;
+  if (!situation || !law) {
+    const h1 = document.createElement('h1');
+    h1.className = 'ds-t-heading-l ds-trim-end';
+    h1.tabIndex = -1;
+    h1.textContent = tx('notFoundTitle', lang);
+    const p = document.createElement('p');
+    p.className = 'ds-lead ds-lead--wide';
+    p.textContent = tx('notFoundBody', lang);
     const link = document.createElement('a');
     link.className = 'ds-action ds-arrow';
-    link.href = pathFor(lang, { name: 'law', slug: law.slug });
-    link.textContent = tx('openLaw', lang);
-    actions.append(copy, link);
-    panel.append(quote, actions);
+    link.href = pathFor(lang, { name: 'situations' });
+    link.textContent = tx('navSituations', lang);
+    main.append(h1, p, link);
+    return;
+  }
 
-    button.addEventListener('click', () => {
-      openId = openId === situation.id ? null : situation.id;
-      const nextHash = openId ? `#${openId}` : '';
-      history.replaceState(null, '', `${location.pathname}${nextHash}`);
-      group.querySelectorAll<HTMLButtonElement>('.ds-unit').forEach((node) => {
-        const on = node.id === `sit-btn-${openId}`;
-        node.setAttribute('aria-expanded', on ? 'true' : 'false');
-      });
-      group.querySelectorAll<HTMLElement>('[role="region"]').forEach((region) => {
-        region.hidden = region.id !== `sit-${openId}`;
-      });
-    });
+  const phrase = law.phrases[situation.phraseIndex] ?? law.phrases[0];
+  const kicker = document.createElement('p');
+  kicker.className = 'ds-t-label ds-accent-text';
+  kicker.textContent = law.name[lang];
 
-    group.append(button, panel);
+  const h1 = document.createElement('h1');
+  h1.className = 'ds-t-heading-l ds-trim-end ux-mt-1';
+  h1.tabIndex = -1;
+  h1.textContent = situation.text[lang];
+
+  const quote = document.createElement('p');
+  quote.className = 'ux-phrase__text ux-mt-3';
+  quote.textContent = phrase?.[lang] ?? '';
+
+  const actions = document.createElement('div');
+  actions.className = 'ux-actions';
+  const copy = document.createElement('button');
+  copy.type = 'button';
+  copy.className = 'ds-textbutton';
+  copy.textContent = tx('copy', lang);
+  copy.addEventListener('click', async () => {
+    const ok = await copyText(phrase?.[lang] ?? '');
+    toast(ok ? tx('copied', lang) : tx('copyFail', lang));
   });
 
-  main.append(h1, lede, group);
+  const open = document.createElement('a');
+  open.className = 'ds-action ds-arrow';
+  open.href = pathFor(lang, { name: 'law', slug: law.slug });
+  open.textContent = tx('openLaw', lang);
+  actions.append(copy, open);
 
-  if (openId) {
-    document.getElementById(`sit-btn-${openId}`)?.scrollIntoView({ block: 'nearest' });
-  }
+  main.append(kicker, h1, quote, actions);
 }

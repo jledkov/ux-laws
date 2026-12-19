@@ -156,4 +156,244 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/law/goal-gradient"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/law/goal-gradient"/>
   </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/en/situations/small-button</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/small-button"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/small-button"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/small-button"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/ru/situations/small-button</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/small-button"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/small-button"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/small-button"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/en/situations/thumb-far</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/thumb-far"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/thumb-far"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/thumb-far"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/ru/situations/thumb-far</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/thumb-far"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/thumb-far"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/thumb-far"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/en/situations/menu-long</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/menu-long"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/menu-long"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/menu-long"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/ru/situations/menu-long</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/menu-long"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/menu-long"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/menu-long"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/en/situations/too-many-plans</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/too-many-plans"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/too-many-plans"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/too-many-plans"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/ru/situations/too-many-plans</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/too-many-plans"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/too-many-plans"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/too-many-plans"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/en/situations/long-number</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/long-number"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/long-number"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/long-number"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/ru/situations/long-number</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/long-number"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/long-number"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/long-number"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/en/situations/onboarding-dense</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/onboarding-dense"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/onboarding-dense"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/onboarding-dense"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/ru/situations/onboarding-dense</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/onboarding-dense"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/onboarding-dense"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/onboarding-dense"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/en/situations/cart-position</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/cart-position"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/cart-position"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/cart-position"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/ru/situations/cart-position</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/cart-position"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/cart-position"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/cart-position"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/en/situations/custom-icon</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/custom-icon"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/custom-icon"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/custom-icon"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/ru/situations/custom-icon</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/custom-icon"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/custom-icon"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/custom-icon"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/en/situations/no-feedback</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/no-feedback"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/no-feedback"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/no-feedback"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/ru/situations/no-feedback</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/no-feedback"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/no-feedback"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/no-feedback"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/en/situations/slow-load</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/slow-load"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/slow-load"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/slow-load"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/ru/situations/slow-load</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/slow-load"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/slow-load"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/slow-load"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/en/situations/form-knows</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/form-knows"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/form-knows"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/form-knows"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/ru/situations/form-knows</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/form-knows"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/form-knows"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/form-knows"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/en/situations/simplify-cut</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/simplify-cut"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/simplify-cut"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/simplify-cut"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/ru/situations/simplify-cut</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/simplify-cut"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/simplify-cut"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/simplify-cut"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/en/situations/dull-success</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/dull-success"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/dull-success"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/dull-success"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/ru/situations/dull-success</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/dull-success"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/dull-success"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/dull-success"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/en/situations/error-at-end</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/error-at-end"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/error-at-end"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/error-at-end"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/ru/situations/error-at-end</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/error-at-end"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/error-at-end"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/error-at-end"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/en/situations/decoration</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/decoration"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/decoration"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/decoration"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/ru/situations/decoration</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/decoration"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/decoration"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/decoration"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/en/situations/raw-mvp</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/raw-mvp"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/raw-mvp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/raw-mvp"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/ru/situations/raw-mvp</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/raw-mvp"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/raw-mvp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/raw-mvp"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/en/situations/same-buttons</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/same-buttons"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/same-buttons"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/same-buttons"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/ru/situations/same-buttons</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/same-buttons"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/same-buttons"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/same-buttons"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/en/situations/warning-lost</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/warning-lost"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/warning-lost"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/warning-lost"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/ru/situations/warning-lost</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/warning-lost"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/warning-lost"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/warning-lost"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/en/situations/no-progress</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/no-progress"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/no-progress"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/no-progress"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/ru/situations/no-progress</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/no-progress"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/no-progress"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/no-progress"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/en/situations/loyalty-zero</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/loyalty-zero"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/loyalty-zero"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/loyalty-zero"/>
+  </url>
+  <url>
+    <loc>https://ux-laws.ledkov.design/ru/situations/loyalty-zero</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en/situations/loyalty-zero"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru/situations/loyalty-zero"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en/situations/loyalty-zero"/>
+  </url>
 </urlset>

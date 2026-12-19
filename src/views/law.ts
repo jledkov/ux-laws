@@ -1,6 +1,5 @@
 import { copyText } from '../copy';
 import { lawBySlug, lawNumber } from '../content';
-import { mountDemo } from '../demos';
 import { tx } from '../i18n';
 import { pathFor } from '../router';
 import { toast } from '../toast';
@@ -18,24 +17,14 @@ export function viewLaw(main: HTMLElement, lang: Lang, slug: string): void {
     return;
   }
 
-  const back = document.createElement('a');
-  back.className = 'ds-action ds-arrow-start';
-  back.href = pathFor(lang, { name: 'home' });
-  back.textContent = tx('back', lang);
-
   const kicker = document.createElement('p');
-  kicker.className = 'ds-t-label ds-accent-text ux-mt-4';
-  kicker.textContent = lawNumber(slug);
+  kicker.className = 'ds-t-label ds-accent-text';
+  kicker.textContent = `${lawNumber(slug)} · ${law.author[lang]}`;
 
   const h1 = document.createElement('h1');
-  h1.className = 'ds-t-heading-xl ds-trim-end ux-mt-1';
+  h1.className = 'ds-t-heading-l ds-trim-end ux-mt-1';
   h1.tabIndex = -1;
   h1.textContent = law.name[lang];
-
-  const other = document.createElement('p');
-  other.className = 'ux-other-name';
-  other.lang = lang === 'en' ? 'ru' : 'en';
-  other.textContent = law.name[lang === 'en' ? 'ru' : 'en'];
 
   const summary = document.createElement('p');
   summary.className = 'ds-t-body-l-strong ux-mt-3';
@@ -46,10 +35,6 @@ export function viewLaw(main: HTMLElement, lang: Lang, slug: string): void {
   const detailsP = document.createElement('p');
   detailsP.textContent = law.details[lang];
   details.append(detailsP);
-
-  const demoHost = document.createElement('div');
-  demoHost.className = 'ux-demo';
-  mountDemo(law.demo, demoHost, lang, true);
 
   const phrases = document.createElement('section');
   phrases.className = 'ds-group';
@@ -113,10 +98,10 @@ export function viewLaw(main: HTMLElement, lang: Lang, slug: string): void {
   share.textContent = tx('share', lang);
   share.addEventListener('click', () => shareLaw(law, lang));
 
-  main.append(back, kicker, h1, other, summary, details, demoHost, phrases, related, source, share);
+  main.append(kicker, h1, summary, details, phrases, related, source, share);
 }
 
-function viewMissing(main: HTMLElement, lang: Lang): void {
+export function viewMissing(main: HTMLElement, lang: Lang): void {
   const h1 = document.createElement('h1');
   h1.className = 'ds-t-heading-l ds-trim-end';
   h1.tabIndex = -1;
@@ -127,7 +112,7 @@ function viewMissing(main: HTMLElement, lang: Lang): void {
   const link = document.createElement('a');
   link.className = 'ds-action ds-arrow';
   link.href = pathFor(lang, { name: 'home' });
-  link.textContent = tx('back', lang);
+  link.textContent = tx('navLaws', lang);
   main.append(h1, p, link);
 }
 
