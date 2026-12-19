@@ -2,7 +2,7 @@ import type { Lang } from './types';
 
 const ui = {
   skip: { en: 'Skip to content', ru: 'К содержанию' },
-  navLaws: { en: 'UX Laws', ru: 'UX-законы' },
+  navLaws: { en: 'Laws', ru: 'Законы' },
   navSituations: { en: 'Situations', ru: 'Ситуации' },
   navQuiz: { en: 'Quiz', ru: 'Квиз' },
   navSettings: { en: 'Settings', ru: 'Настройки' },

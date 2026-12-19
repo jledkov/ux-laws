@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ux-laws.ledkov.design/sitemap.xml
+Sitemap: https://ux-cheater.ledkov.design/sitemap.xml

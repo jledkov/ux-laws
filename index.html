@@ -1,13 +1,9 @@
 <!doctype html>
 <html lang="en" data-accent="red">
   <head>
-    <meta charset="UTF-8" />
+    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f4f3ee" />
-    <meta name="theme-color" content="#121210" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script>
       (function () {
         var theme = null;
@@ -19,15 +15,11 @@
         document.documentElement.setAttribute('data-accent', 'red');
         if (theme === 'light' || theme === 'dark') {
           document.documentElement.setAttribute('data-theme', theme);
-          var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', theme === 'dark' ? '#121210' : '#f4f3ee');
         }
         var path = location.pathname;
         var inUrl = path === '/ru' || path.indexOf('/ru/') === 0 ? 'ru' : path === '/en' || path.indexOf('/en/') === 0 ? 'en' : null;
         if (!inUrl && (path === '/' || path === '')) {
-          if (lang !== 'en' && lang !== 'ru') {
-            lang = (navigator.language || '').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'en';
-          }
+          if (lang !== 'en' && lang !== 'ru') lang = 'en';
           location.replace('/' + lang + location.search + location.hash);
           return;
         }
@@ -35,34 +27,52 @@
       })();
     </script>
     <!--SEO-->
-    <title>UX Cheater</title>
-    <meta name="description" content="Win design reviews with UX laws. A bilingual EN/RU cheat sheet: ten laws, phrases you can paste, and a two-minute quiz." />
-    <link rel="canonical" href="https://ux-laws.ledkov.design/en" />
-    <link rel="alternate" hreflang="en" href="https://ux-laws.ledkov.design/en" />
-    <link rel="alternate" hreflang="ru" href="https://ux-laws.ledkov.design/ru" />
-    <link rel="alternate" hreflang="x-default" href="https://ux-laws.ledkov.design/en" />
+    <title>UX Cheater — win design reviews with UX laws</title>
+    <meta name="description" content="UX Cheater helps designers win design reviews with ten UX laws, a phrase to say in review, and a short quiz in English or Russian." />
+    <link rel="canonical" href="https://ux-cheater.ledkov.design/en" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content="Ivan Ledkov" />
+    <link rel="author" href="https://ivanledkov.com/" />
+    <meta name="theme-color" content="#E12D1B" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="UX Cheater" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="alternate" hreflang="en" href="https://ux-cheater.ledkov.design/en" />
+    <link rel="alternate" hreflang="ru" href="https://ux-cheater.ledkov.design/ru" />
+    <link rel="alternate" hreflang="x-default" href="https://ux-cheater.ledkov.design/en" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="UX Cheater" />
-    <meta property="og:title" content="Win design reviews with UX laws" />
-    <meta property="og:description" content="Ten laws, a phrase for the review, and a two-minute quiz. English and Russian." />
-    <meta property="og:url" content="https://ux-laws.ledkov.design/en" />
-    <meta property="og:image" content="https://ux-laws.ledkov.design/og/home.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="UX Cheater" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="ru_RU" />
+    <meta property="og:title" content="UX Cheater — win design reviews with UX laws" />
+    <meta property="og:description" content="UX Cheater helps designers win design reviews with ten UX laws, a phrase to say in review, and a short quiz in English or Russian." />
+    <meta property="og:url" content="https://ux-cheater.ledkov.design/en" />
+    <meta property="og:image" content="https://ux-cheater.ledkov.design/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="UX Cheater cover with a crossed-out line above the headline Win design reviews with UX laws." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Win design reviews with UX laws" />
-    <meta name="twitter:description" content="Ten laws, a phrase for the review, and a two-minute quiz. English and Russian." />
-    <meta name="twitter:image" content="https://ux-laws.ledkov.design/og/home.png" />
+    <meta name="twitter:title" content="UX Cheater — win design reviews with UX laws" />
+    <meta name="twitter:description" content="UX Cheater helps designers win design reviews with ten UX laws, a phrase to say in review, and a short quiz in English or Russian." />
+    <meta name="twitter:image" content="https://ux-cheater.ledkov.design/og-cover.png" />
+    <meta name="twitter:image:alt" content="UX Cheater cover with a crossed-out line above the headline Win design reviews with UX laws." />
     <!--/SEO-->
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <main>
+        <h1>UX Cheater</h1>
+        <p>UX Cheater is a cheat sheet for product designers. It lists ten UX laws by author, pairs common interface situations with a phrase you can say in a design review, and ends with an eight-question quiz. The app works in English and Russian, stays in the browser, and keeps working offline after the first visit.</p>
+      </main>
+    </div>
     <div id="toast" class="ds-toast" role="status" aria-live="polite"></div>
     <noscript>
-      <p class="noscript">UX Cheater runs in the browser and needs JavaScript.</p>
+      <p class="noscript">UX Cheater needs JavaScript. UX Cheater is a cheat sheet for product designers. It lists ten UX laws by author, pairs common interface situations with a phrase you can say in a design review, and ends with an eight-question quiz. The app works in English and Russian, stays in the browser, and keeps working offline after the first visit.</p>
     </noscript>
     <script type="module" src="/src/main.ts"></script>
   </body>

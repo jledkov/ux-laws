@@ -24,7 +24,7 @@ npm run preview
 
 ## Deploy
 
-The build is a static `dist/` folder with `vercel.json` rewrites, so Vercel can host it as a Vite project. The public URL used in canonical links, the sitemap, and Open Graph images is `site.json`. It defaults to `https://ux-laws.ledkov.design`. Change that value if the domain is different, then build again.
+The build is a static `dist/` folder with `vercel.json` rewrites, so Vercel can host it as a Vite project. The public URL used in canonical links, the sitemap, and Open Graph images is `site.json`. It defaults to `https://ux-cheater.ledkov.design`. Change that value if the domain is different, then build again. The app icon and the Open Graph image are the files supplied for this app: `public/icon-512.png` and `public/og-cover.png`.
 
 ## Add a law
 

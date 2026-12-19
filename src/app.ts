@@ -17,7 +17,7 @@ let gate: Gate = null;
 export function boot(): void {
   const parsed = parsePath(location.pathname);
   if (!parsed.lang) {
-    const lang = getStoredLang() ?? detectLang();
+    const lang = getStoredLang() ?? 'en';
     location.replace(pathFor(lang, parsed.route.name === 'notfound' ? { name: 'home' } : parsed.route) + location.hash);
     return;
   }
@@ -27,10 +27,6 @@ export function boot(): void {
   window.addEventListener('popstate', () => render(true));
   document.addEventListener('ux-laws:render', () => render(true));
   document.body.addEventListener('click', onClick);
-}
-
-function detectLang(): Lang {
-  return (navigator.language || '').toLowerCase().startsWith('ru') ? 'ru' : 'en';
 }
 
 function render(focus: boolean): void {
@@ -48,7 +44,7 @@ function render(focus: boolean): void {
     document.title = `${SITE_NAME}`;
     document.body.classList.add('is-poster');
     syncThemeColor(true);
-    app.append(gate === 'welcome' ? welcomePoster(lang) : languagePoster());
+    app.append(gate === 'welcome' ? welcomePoster() : languagePoster());
     if (focus) app.querySelector('h1')?.focus();
     return;
   }
@@ -92,7 +88,7 @@ function render(focus: boolean): void {
   }
 }
 
-function welcomePoster(lang: Lang): HTMLElement {
+function welcomePoster(): HTMLElement {
   const poster = document.createElement('section');
   poster.className = 'ds-poster';
   const top = document.createElement('div');
@@ -107,7 +103,7 @@ function welcomePoster(lang: Lang): HTMLElement {
   body.className = 'ds-poster__body';
   const strong = document.createElement('p');
   strong.className = 'ds-poster__strong';
-  strong.textContent = tx('welcome', lang);
+  strong.textContent = tx('welcome', 'en');
   body.append(strong);
 
   const bottom = document.createElement('div');
@@ -115,7 +111,7 @@ function welcomePoster(lang: Lang): HTMLElement {
   const next = document.createElement('button');
   next.type = 'button';
   next.className = 'ds-action ds-action--on-accent ds-arrow';
-  next.textContent = tx('continue', lang);
+  next.textContent = tx('continue', 'en');
   next.addEventListener('click', () => {
     gate = 'language';
     render(true);
