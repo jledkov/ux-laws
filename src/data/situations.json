@@ -1,0 +1,202 @@
+[
+  {
+    "id": "small-button",
+    "text": { "en": "The button is too small", "ru": "Кнопка слишком маленькая" },
+    "keywords": {
+      "en": ["button", "small", "tiny", "target", "hit", "tap", "size", "click", "miss", "too small"],
+      "ru": ["кнопка", "маленькая", "мелкая", "слишком", "цель", "размер", "тап", "клик", "попасть", "промах"]
+    },
+    "law": "fitts",
+    "phraseIndex": 0
+  },
+  {
+    "id": "thumb-far",
+    "text": { "en": "The main action is far from the thumb", "ru": "Главное действие далеко от пальца" },
+    "keywords": {
+      "en": ["thumb", "far", "reach", "distance", "bottom", "zone", "primary", "action", "main", "finger"],
+      "ru": ["палец", "пальца", "далеко", "зона", "большой", "достать", "действие", "главное", "расстояние", "низ"]
+    },
+    "law": "fitts",
+    "phraseIndex": 1
+  },
+  {
+    "id": "menu-long",
+    "text": { "en": "The menu has too many items", "ru": "В меню слишком много пунктов" },
+    "keywords": {
+      "en": ["menu", "items", "many", "options", "navigation", "list", "too many", "nav"],
+      "ru": ["меню", "пунктов", "пункты", "много", "слишком", "варианты", "навигация", "список"]
+    },
+    "law": "hick",
+    "phraseIndex": 0
+  },
+  {
+    "id": "too-many-plans",
+    "text": { "en": "Too many plans to choose from", "ru": "Слишком много тарифов на выбор" },
+    "keywords": {
+      "en": ["pricing", "plans", "plan", "tariffs", "choice", "options", "many", "choose", "tiers"],
+      "ru": ["тариф", "тарифы", "тарифов", "выбор", "планы", "много", "слишком", "выбрать"]
+    },
+    "law": "hick",
+    "phraseIndex": 1
+  },
+  {
+    "id": "long-number",
+    "text": { "en": "A long number or code in one line", "ru": "Длинный номер или код одной строкой" },
+    "keywords": {
+      "en": ["number", "code", "card", "digits", "line", "chunk", "long", "otp", "pin"],
+      "ru": ["номер", "код", "карта", "цифры", "строка", "строкой", "длинный", "одной", "куски"]
+    },
+    "law": "miller",
+    "phraseIndex": 0
+  },
+  {
+    "id": "onboarding-dense",
+    "text": { "en": "An onboarding step shows too much", "ru": "В шаге онбординга слишком много информации" },
+    "keywords": {
+      "en": ["onboarding", "step", "information", "memory", "tips", "too much", "overload", "shows"],
+      "ru": ["онбординг", "онбординга", "шаг", "шаге", "информация", "информации", "память", "много", "слишком"]
+    },
+    "law": "miller",
+    "phraseIndex": 1
+  },
+  {
+    "id": "cart-position",
+    "text": { "en": "The cart or logo is in an unexpected place", "ru": "Нестандартное расположение корзины или логотипа" },
+    "keywords": {
+      "en": ["cart", "logo", "position", "left", "header", "unexpected", "place", "basket", "bag"],
+      "ru": ["корзина", "корзины", "логотип", "логотипа", "слева", "шапка", "расположение", "нестандартное", "место"]
+    },
+    "law": "jakob",
+    "phraseIndex": 0
+  },
+  {
+    "id": "custom-icon",
+    "text": { "en": "A custom icon instead of a familiar one", "ru": "Своя кастомная иконка вместо привычной" },
+    "keywords": {
+      "en": ["icon", "custom", "familiar", "convention", "symbol", "instead", "search", "magnifier"],
+      "ru": ["иконка", "кастом", "кастомная", "привычная", "привычной", "иконки", "своя", "вместо", "символ"]
+    },
+    "law": "jakob",
+    "phraseIndex": 1
+  },
+  {
+    "id": "no-feedback",
+    "text": { "en": "Nothing happens after the click", "ru": "После клика ничего не происходит" },
+    "keywords": {
+      "en": ["click", "feedback", "nothing", "response", "wait", "happens", "silence", "tap", "after"],
+      "ru": ["клик", "клика", "ничего", "фидбек", "отклик", "реакция", "происходит", "после", "тишина"]
+    },
+    "law": "doherty",
+    "phraseIndex": 0
+  },
+  {
+    "id": "slow-load",
+    "text": { "en": "A long load with no skeleton", "ru": "Долгая загрузка без скелетона" },
+    "keywords": {
+      "en": ["loading", "skeleton", "slow", "spinner", "wait", "load", "long", "blank"],
+      "ru": ["загрузка", "скелетон", "скелетона", "долго", "долгая", "спиннер", "ожидание", "без"]
+    },
+    "law": "doherty",
+    "phraseIndex": 1
+  },
+  {
+    "id": "form-knows",
+    "text": { "en": "The form asks for something the system can know", "ru": "Форма просит то, что система может узнать сама" },
+    "keywords": {
+      "en": ["form", "auto", "postal", "zip", "system", "fields", "address", "asks", "know"],
+      "ru": ["форма", "индекс", "система", "сама", "поля", "авто", "просит", "узнать", "адрес"]
+    },
+    "law": "tesler",
+    "phraseIndex": 0
+  },
+  {
+    "id": "simplify-cut",
+    "text": { "en": "They want to simplify by dropping a needed setting", "ru": "Хотят «упростить», выкинув нужную настройку" },
+    "keywords": {
+      "en": ["simplify", "setting", "complexity", "remove", "field", "drop", "needed", "cut"],
+      "ru": ["упростить", "настройка", "настройку", "сложность", "выкинуть", "выкинув", "поле", "нужную", "хотят"]
+    },
+    "law": "tesler",
+    "phraseIndex": 1
+  },
+  {
+    "id": "dull-success",
+    "text": { "en": "The success screen is dull", "ru": "Скучный экран успеха" },
+    "keywords": {
+      "en": ["success", "done", "dull", "ending", "confirmation", "screen", "flat", "boring"],
+      "ru": ["успех", "успеха", "готово", "скучный", "финал", "подтверждение", "экран"]
+    },
+    "law": "peak-end",
+    "phraseIndex": 0
+  },
+  {
+    "id": "error-at-end",
+    "text": { "en": "An error at the end of checkout", "ru": "Ошибка в конце сценария оплаты" },
+    "keywords": {
+      "en": ["error", "checkout", "payment", "end", "fail", "pay", "ending"],
+      "ru": ["ошибка", "оплата", "оплаты", "конец", "конце", "чекаут", "платёж", "сценария"]
+    },
+    "law": "peak-end",
+    "phraseIndex": 1
+  },
+  {
+    "id": "decoration",
+    "text": { "en": "Someone says it's just decoration", "ru": "«Да это просто украшательство»" },
+    "keywords": {
+      "en": ["decoration", "polish", "pretty", "aesthetic", "just", "ornament", "beauty"],
+      "ru": ["украшательство", "полировка", "красота", "эстетика", "просто", "украшение"]
+    },
+    "law": "aesthetic",
+    "phraseIndex": 0
+  },
+  {
+    "id": "raw-mvp",
+    "text": { "en": "The MVP looks visually raw", "ru": "Сырой визуал в MVP" },
+    "keywords": {
+      "en": ["mvp", "raw", "visual", "unfinished", "ugly", "wireframe", "rough", "looks"],
+      "ru": ["mvp", "сырой", "визуал", "черновой", "вайрфрейм", "сырое"]
+    },
+    "law": "aesthetic",
+    "phraseIndex": 1
+  },
+  {
+    "id": "same-buttons",
+    "text": { "en": "All the buttons look the same", "ru": "Все кнопки одинаковые" },
+    "keywords": {
+      "en": ["buttons", "same", "identical", "primary", "hierarchy", "look", "all"],
+      "ru": ["кнопки", "одинаковые", "главная", "иерархия", "все", "похожие"]
+    },
+    "law": "von-restorff",
+    "phraseIndex": 0
+  },
+  {
+    "id": "warning-lost",
+    "text": { "en": "An important warning disappears into the text", "ru": "Важное предупреждение теряется в тексте" },
+    "keywords": {
+      "en": ["warning", "alert", "text", "notice", "lost", "important", "disappears", "buried"],
+      "ru": ["предупреждение", "текст", "тексте", "важное", "теряется", "алерт", "важный"]
+    },
+    "law": "von-restorff",
+    "phraseIndex": 1
+  },
+  {
+    "id": "no-progress",
+    "text": { "en": "A long form with no progress", "ru": "Длинная форма без прогресса" },
+    "keywords": {
+      "en": ["progress", "form", "long", "steps", "bar", "wizard", "no progress"],
+      "ru": ["прогресс", "прогресса", "форма", "длинная", "шаги", "бар", "без"]
+    },
+    "law": "goal-gradient",
+    "phraseIndex": 0
+  },
+  {
+    "id": "loyalty-zero",
+    "text": { "en": "A loyalty program that starts at zero", "ru": "Программа лояльности стартует с нуля" },
+    "keywords": {
+      "en": ["loyalty", "zero", "stamps", "reward", "start", "points", "empty", "program"],
+      "ru": ["лояльность", "лояльности", "ноль", "нуля", "штампы", "старт", "баллы", "программа", "стартует"]
+    },
+    "law": "goal-gradient",
+    "phraseIndex": 1
+  }
+]

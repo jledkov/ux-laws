@@ -1,0 +1,145 @@
+/* UX Cheater: layout that belongs to this app only.
+   Colours, type, spacing and components come from LEDS (leds.css).
+   Patterns follow Design Speak. Do not redefine tokens here. */
+
+html, body { height: 100%; }
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--paper);
+  z-index: 60;
+}
+
+body.is-poster::before { background: var(--accent); }
+
+.ds-poster { max-width: var(--col-app); margin: 0 auto; }
+.ds-poster::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--accent);
+  z-index: 61;
+}
+.poster-top {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--space-1);
+  padding-top: var(--space-1);
+}
+.poster-top > * { grid-column: 1 / 13; }
+.poster-top > .ds-poster__label { grid-column: 7 / 13; }
+
+.ds-app > main { flex: 1; }
+/* LEDS pivot labels in this app are longer than Design Speak’s Learn / Cards / Progress. */
+.ds-pivot { flex-wrap: wrap; overflow-x: visible; }
+.screen > main { margin-top: var(--space-4); }
+.screen > main > :first-child { margin-top: 0; }
+.screen-back { align-self: flex-start; padding-top: var(--space-4); }
+.screen-title { margin-bottom: var(--space-3); }
+.foot {
+  display: flex;
+  gap: var(--space-3);
+  padding-top: var(--space-5);
+  padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
+}
+
+.about { padding-top: var(--space-5); padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+.about .ds-t-label { margin-bottom: var(--space-2); }
+.about-main { margin: 0 0 12px; max-width: 40ch; font-weight: 600; font-size: 16px; line-height: 22px; }
+.about-links { display: flex; gap: 28px; margin-top: var(--space-2); }
+.about-links a { color: var(--accent-text); font-weight: 600; font-size: 16px; }
+.about-ver { margin-top: var(--space-3); color: var(--muted); font-weight: 600; font-size: 13px; letter-spacing: 0.08em; }
+
+.ux-mt-1 { margin-top: var(--space-1); }
+.ux-mt-2 { margin-top: var(--space-2); }
+.ux-mt-3 { margin-top: var(--space-3); }
+.ux-mt-4 { margin-top: var(--space-4); }
+
+.ux-skip {
+  position: absolute;
+  left: var(--space-1);
+  top: -56px;
+  z-index: 40;
+  padding: var(--space-1) var(--space-2);
+  background: var(--paper);
+  border: var(--hairline) solid var(--line);
+  font: var(--text-body-strong);
+}
+.ux-skip:focus { top: var(--space-1); }
+
+.ux-search {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border: var(--hairline) solid var(--line);
+  border-radius: var(--radius-0);
+  background: transparent;
+  font: var(--text-body);
+}
+.ux-search::placeholder { color: var(--muted); opacity: 1; }
+.ux-search:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 1px;
+}
+
+.ux-phrase {
+  padding-block: var(--space-3);
+  border-top: var(--hairline) solid var(--line);
+}
+.ux-phrase:last-child { border-bottom: var(--hairline) solid var(--line); }
+.ux-phrase__text {
+  margin-top: var(--space-1);
+  font: var(--text-body-l-strong);
+}
+.ux-phrase .ds-textbutton,
+.ds-textbutton.ux-mt-3 { display: inline-block; margin-top: var(--space-2); }
+
+.ux-result-bleed { margin-inline: calc(var(--gutter-app) * -1); }
+.ux-result-card { margin-top: var(--space-3); }
+.ux-result-card img {
+  width: 100%;
+  height: auto;
+  margin-top: var(--space-2);
+  border: var(--hairline) solid var(--line);
+}
+.ux-demo-hint {
+  margin-top: var(--space-1);
+  color: var(--muted);
+  font: var(--text-caption);
+}
+
+.ux-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-4);
+}
+
+#toast.ds-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--space-2) + env(safe-area-inset-bottom, 0px));
+  z-index: 30;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(var(--space-1));
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+#toast.ds-toast.is-on {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.noscript { padding: var(--space-3); font: var(--text-body); }
+
+@media (prefers-reduced-motion: reduce) {
+  #toast.ds-toast { transition: none; }
+}
