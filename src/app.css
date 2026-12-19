@@ -34,8 +34,6 @@ body.is-poster::before { background: var(--accent); }
 .poster-top > .ds-poster__label { grid-column: 7 / 13; }
 
 .ds-app > main { flex: 1; }
-/* LEDS pivot labels in this app are longer than Design Speak’s Learn / Cards / Progress. */
-.ds-pivot { flex-wrap: wrap; overflow-x: visible; }
 .screen > main { margin-top: var(--space-4); }
 .screen > main > :first-child { margin-top: 0; }
 .screen-back { align-self: flex-start; padding-top: var(--space-4); }
@@ -71,23 +69,6 @@ body.is-poster::before { background: var(--accent); }
 }
 .ux-skip:focus { top: var(--space-1); }
 
-.ux-search {
-  display: block;
-  width: 100%;
-  min-height: 48px;
-  margin-top: var(--space-1);
-  padding: var(--space-1) var(--space-2);
-  border: var(--hairline) solid var(--line);
-  border-radius: var(--radius-0);
-  background: transparent;
-  font: var(--text-body);
-}
-.ux-search::placeholder { color: var(--muted); opacity: 1; }
-.ux-search:focus-visible {
-  outline: 2px solid var(--accent-text);
-  outline-offset: 1px;
-}
-
 .ux-phrase {
   padding-block: var(--space-3);
   border-top: var(--hairline) solid var(--line);
@@ -118,6 +99,14 @@ body.is-poster::before { background: var(--accent); }
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.ux-share-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
   margin-top: var(--space-4);
 }
 

@@ -2,7 +2,6 @@ import { downloadBlob, renderResultCard, xIntent } from '../card';
 import { lawBySlug, quizPool } from '../content';
 import { tx, rankTitle } from '../i18n';
 import { SITE_NAME } from '../site';
-import { onLeave } from '../lifecycle';
 import { pathFor } from '../router';
 import { getBest, recordScore } from '../storage';
 import type { Lang, QuizQuestion } from '../types';
@@ -214,35 +213,22 @@ function viewResult(main: HTMLElement, lang: Lang, state: Run): void {
   }
   main.append(review);
 
-  const figure = document.createElement('figure');
-  figure.className = 'ux-result-card';
-  const status = document.createElement('p');
-  status.className = 'ux-demo-hint';
-  status.textContent = tx('drawing', lang);
-  const image = document.createElement('img');
-  image.width = 1200;
-  image.height = 630;
-  image.alt = `${tx('cardAlt', lang)}: ${score}/8, ${title}`;
-  image.hidden = true;
-  figure.append(status, image);
-  main.append(figure);
-
   const actions = document.createElement('div');
-  actions.className = 'ux-actions';
+  actions.className = 'ux-share-actions';
   const download = document.createElement('button');
   download.type = 'button';
   download.className = 'ds-action ds-arrow';
   download.textContent = tx('download', lang);
   download.disabled = true;
   const share = document.createElement('a');
-  share.className = 'ds-textbutton';
+  share.className = 'ds-action ds-arrow';
   share.target = '_blank';
   share.rel = 'noopener noreferrer';
   share.href = xIntent(lang, score, title);
   share.textContent = tx('shareX', lang);
   const again = document.createElement('button');
   again.type = 'button';
-  again.className = 'ds-textbutton';
+  again.className = 'ds-action ds-arrow';
   again.textContent = tx('again', lang);
   again.addEventListener('click', () => {
     run = null;
@@ -253,20 +239,12 @@ function viewResult(main: HTMLElement, lang: Lang, state: Run): void {
 
   const gen = cardGen;
   void renderResultCard({ score, title, lang }).then((blob) => {
-    const url = URL.createObjectURL(blob);
-    if (gen !== cardGen || !run || run.phase !== 'result') {
-      URL.revokeObjectURL(url);
-      return;
-    }
-    onLeave(() => URL.revokeObjectURL(url));
-    image.src = url;
-    image.hidden = false;
-    status.hidden = true;
+    if (gen !== cardGen || !run || run.phase !== 'result') return;
     download.disabled = false;
     download.addEventListener('click', () => downloadBlob(blob, `ux-cheater-${score}-of-8.png`));
   }).catch(() => {
     if (gen !== cardGen) return;
-    status.textContent = tx('copyFail', lang);
+    download.textContent = tx('copyFail', lang);
   });
 }
 

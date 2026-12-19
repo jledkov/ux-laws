@@ -2,11 +2,8 @@ import { copyText } from '../copy';
 import { lawBySlug, laws, situationById, situations } from '../content';
 import { tx } from '../i18n';
 import { pathFor } from '../router';
-import { matchSituation } from '../search';
 import { toast } from '../toast';
 import type { Lang, Situation } from '../types';
-
-let query = '';
 
 export function situationsTitle(lang: Lang): string {
   return tx('navSituations', lang);
@@ -31,70 +28,20 @@ export function viewSituations(main: HTMLElement, lang: Lang): void {
   h1.className = 'ds-sr-only';
   h1.tabIndex = -1;
   h1.textContent = tx('navSituations', lang);
+  main.append(h1);
 
-  const form = document.createElement('form');
-  form.className = 'ds-group';
-  form.setAttribute('role', 'search');
-  form.addEventListener('submit', (event) => event.preventDefault());
-
-  const label = document.createElement('label');
-  label.className = 'ds-t-label';
-  label.htmlFor = 'situation-search';
-  label.textContent = tx('searchLabel', lang);
-
-  const input = document.createElement('input');
-  input.id = 'situation-search';
-  input.className = 'ux-search';
-  input.type = 'search';
-  input.name = 'q';
-  input.autocomplete = 'off';
-  input.enterKeyHint = 'search';
-  input.placeholder = tx('searchPh', lang);
-  input.value = query;
-  input.addEventListener('input', () => {
-    query = input.value;
-    paint();
+  laws.forEach((law) => {
+    const rows = situations.filter((item) => item.law === law.slug);
+    if (!rows.length) return;
+    const section = document.createElement('section');
+    section.className = 'ds-group';
+    const heading = document.createElement('h2');
+    heading.className = 'ds-section-title';
+    heading.textContent = law.name[lang];
+    section.append(heading);
+    rows.forEach((situation) => section.append(situationRow(situation, lang)));
+    main.append(section);
   });
-  form.append(label, input);
-
-  const status = document.createElement('p');
-  status.className = 'ds-sr-only';
-  status.setAttribute('aria-live', 'polite');
-
-  const body = document.createElement('div');
-  main.append(h1, form, status, body);
-
-  const paint = () => {
-    body.replaceChildren();
-    const q = query.trim();
-    const found = q ? situations.filter((item) => matchSituation(item, q, lang)) : situations;
-    status.textContent = q
-      ? (found.length
-        ? (lang === 'ru' ? `Найдено: ${found.length}` : `Found: ${found.length}`)
-        : tx('noMatch', lang))
-      : '';
-    if (!found.length) {
-      const empty = document.createElement('p');
-      empty.className = 'ds-muted ux-mt-3';
-      empty.textContent = tx('noMatch', lang);
-      body.append(empty);
-      return;
-    }
-    laws.forEach((law) => {
-      const rows = found.filter((item) => item.law === law.slug);
-      if (!rows.length) return;
-      const section = document.createElement('section');
-      section.className = 'ds-group';
-      const heading = document.createElement('h2');
-      heading.className = 'ds-section-title';
-      heading.textContent = law.name[lang];
-      section.append(heading);
-      rows.forEach((situation) => section.append(situationRow(situation, lang)));
-      body.append(section);
-    });
-  };
-
-  paint();
 }
 
 function situationRow(situation: Situation, lang: Lang): HTMLAnchorElement {
