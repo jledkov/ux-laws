@@ -1,6 +1,45 @@
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
+function analyticsPathPrefixes(): string[] {
+  const prefixes = ['/_vercel/'];
+  const raw =
+    process.env.VITE_VERCEL_OBSERVABILITY_CLIENT_CONFIG ??
+    process.env.VERCEL_OBSERVABILITY_CLIENT_CONFIG;
+  if (!raw) return prefixes;
+  try {
+    const scriptSrc = JSON.parse(raw)?.analytics?.scriptSrc;
+    if (typeof scriptSrc !== 'string' || !scriptSrc) return prefixes;
+    const pathname = scriptSrc.startsWith('http')
+      ? new URL(scriptSrc).pathname
+      : scriptSrc;
+    const prefix = pathname.replace(/\/script\.js$/, '');
+    if (prefix && prefix !== '/' && !prefixes.includes(`${prefix}/`) && !prefixes.includes(prefix)) {
+      prefixes.push(prefix.endsWith('/') ? prefix : `${prefix}/`);
+    }
+  } catch {
+    /* Vercel injects this config at deploy time when Web Analytics is enabled. */
+  }
+  return prefixes;
+}
+
+function analyticsDenylist(): RegExp[] {
+  return analyticsPathPrefixes().map((prefix) => {
+    const escaped = prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(`^${escaped}`);
+  });
+}
+
+function analyticsRuntimeCaching() {
+  return analyticsPathPrefixes().map((prefix) => {
+    const escaped = prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return {
+      urlPattern: new RegExp(`${escaped}`),
+      handler: 'NetworkOnly' as const,
+    };
+  });
+}
+
 export default defineConfig({
   plugins: [
     VitePWA({
@@ -40,7 +79,11 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,woff2,png,webmanifest,xml,txt,ico}'],
         navigateFallback: '/index.html',
+        navigateFallbackDenylist: analyticsDenylist(),
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
+        skipWaiting: true,
+        clientsClaim: true,
+        runtimeCaching: analyticsRuntimeCaching(),
       },
     }),
   ],
