@@ -1,7 +1,21 @@
 {
   "framework": "vite",
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/en", "destination": "/index.html" },
+    { "source": "/en/(.*)", "destination": "/index.html" },
+    { "source": "/ru", "destination": "/index.html" },
+    { "source": "/ru/(.*)", "destination": "/index.html" },
+    {
+      "source": "/((?!_vercel/|en$|en/|ru$|ru/).*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": { "re": ".*text/html.*" }
+        }
+      ],
+      "destination": "/index.html"
+    }
   ],
   "headers": [
     {
@@ -15,6 +29,10 @@
     {
       "source": "/manifest.webmanifest",
       "headers": [{ "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" }]
+    },
+    {
+      "source": "/_vercel/insights/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "no-store" }]
     }
   ]
 }

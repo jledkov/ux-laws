@@ -4,7 +4,7 @@ Win design reviews with UX laws. A bilingual EN/RU cheat sheet for designers: te
 
 ![UX Cheater laws list, light theme](docs/home.png)
 
-The page works offline after the first visit. It is a static PWA: no account, no backend, no runtime requests to other services. The browser keeps only the language, the theme, and the best quiz score. Answers never leave the browser.
+The page works offline after the first visit. It is a static PWA: no account and no backend. The browser keeps only the language, the theme, and the best quiz score. Answers never leave the browser. Vercel Web Analytics counts page views through same-origin requests; other third-party runtime requests stay off.
 
 ## Run
 

@@ -62,8 +62,8 @@ const ui = {
   about: { en: 'About', ru: 'О приложении' },
   credit: { en: 'Build by Ivan Ledkov with Cursor.', ru: 'Собрал Иван Ледков вместе с Cursor.' },
   privacy: {
-    en: 'Your answers never leave your browser — nothing is collected.',
-    ru: 'Ответы не покидают браузер — ничего не собирается.',
+    en: 'Your answers never leave your browser. Page views are counted with Vercel Web Analytics.',
+    ru: 'Ответы не покидают браузер. Просмотры страниц считает Vercel Web Analytics.',
   },
   scoreOf: { en: 'of', ru: 'из' },
   heroTitle: { en: 'Win design reviews with UX laws', ru: 'Выигрывай дизайн-ревью с UX-законами' },

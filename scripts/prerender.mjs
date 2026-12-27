@@ -156,7 +156,7 @@ const pages = [
   }],
   ['/en/settings', {
     title: 'UX Cheater — language, theme, and version',
-    description: 'UX Cheater settings change the language and the theme and show the app version. Answers never leave the browser, and nothing is collected.',
+    description: 'UX Cheater settings change the language and the theme and show the app version. Answers stay in the browser. Page views are counted.',
     route: '/en/settings',
     lang: 'en',
     heading: 'Settings',
@@ -165,7 +165,7 @@ const pages = [
   }],
   ['/ru/settings', {
     title: 'UX Cheater — язык, тема и версия',
-    description: 'В настройках UX Cheater можно сменить язык и тему и посмотреть версию приложения. Ответы остаются в браузере, ничего не собирается.',
+    description: 'В настройках UX Cheater можно сменить язык и тему и посмотреть версию приложения. Ответы остаются в браузере. Просмотры страниц считаются.',
     route: '/ru/settings',
     lang: 'ru',
     heading: 'Настройки',
